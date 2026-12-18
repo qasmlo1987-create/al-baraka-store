@@ -1,0 +1,11 @@
+{
+  "name": "البَركةُ للعِطَارةِ والأعشَابِ",
+  "short_name": "البركة",
+  "start_url": "/al-baraka-store/",
+  "scope": "/al-baraka-store/",
+  "display": "standalone",
+  "background_color": "#f5f0e1",
+  "theme_color": "#1b4d2e",
+  "lang": "ar",
+  "dir": "rtl"
+}
