@@ -7,280 +7,67 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#14532d" />
   <style>
-    :root {
-      --bg: #f6f8f6;
-      --surface: #ffffff;
-      --primary: #14532d;
-      --primary-2: #166534;
-      --accent: #b45309;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #d1d5db;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    header, main, footer, section {
-      max-width: 100%;
-    }
-
-    #splashScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #ffffff;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-
-    #splashScreen.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-logo {
-      width: 112px;
-      height: 112px;
-      object-fit: contain;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 10px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-    }
-
-    .splash-title {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 800;
-      text-align: center;
-      padding: 0 16px;
-    }
-
-    header {
-      position: relative;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #ffffff;
-      padding: 76px 20px 36px;
-      text-align: center;
-    }
-
-    .brand-logo {
-      position: absolute;
-      top: 14px;
-      inset-inline-start: 14px;
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 4px;
-    }
-
-    .lang-wrap {
-      position: absolute;
-      top: 14px;
-      inset-inline-end: 14px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .lang-select {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: #ffffff;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
-    }
-
-    .tagline {
-      margin: 0 auto 14px;
-      max-width: 680px;
-      opacity: 0.95;
-      font-size: 1.05rem;
-    }
-
-    .address-line {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-    }
-
-    main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 16px 48px;
-    }
-
-    .section-title {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
-      color: var(--primary);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1.1rem;
-      color: var(--primary-2);
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .store-contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .store-contact a {
-      text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      background: var(--primary);
-      color: #ffffff;
-      transition: opacity 0.2s ease;
-    }
-
-    .store-contact a.secondary {
-      background: var(--accent);
-    }
-
-    .store-contact a.social {
-      background: #1f2937;
-    }
-
-    .store-contact a:hover {
-      opacity: 0.92;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px 16px 32px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    :root { --bg:#f6f8f6; --surface:#fff; --primary:#14532d; --primary-2:#166534; --accent:#b45309; --text:#111827; --muted:#4b5563; --border:#d1d5db; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { width:100%; max-width:100%; overflow-x:clip; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header, main, footer, section { max-width:100%; }
+    #splashScreen { position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:#fff; transition:opacity .35s ease,visibility .35s ease; }
+    #splashScreen.hide { opacity:0; visibility:hidden; pointer-events:none; }
+    .splash-logo { width:112px; height:112px; object-fit:contain; border-radius:24px; background:rgba(255,255,255,.95); padding:10px; }
+    .splash-title { margin:0; font-size:1.35rem; font-weight:800; text-align:center; padding:0 16px; }
+    header { position:relative; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:#fff; padding:76px 20px 36px; text-align:center; }
+    .brand-logo { position:absolute; top:14px; inset-inline-start:14px; width:52px; height:52px; object-fit:contain; border-radius:12px; background:rgba(255,255,255,.92); padding:4px; }
+    .lang-wrap { position:absolute; top:14px; inset-inline-end:14px; }
+    .lang-select { padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.35); background:#fff; color:var(--text); font-weight:700; font-size:14px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.5rem,3.5vw,2.3rem); }
+    .tagline { margin:0 auto 14px; max-width:680px; opacity:.95; }
+    .address-line { display:inline-block; background:rgba(255,255,255,.14); padding:6px 14px; border-radius:999px; font-size:.95rem; }
+    main { max-width:1040px; margin:0 auto; padding:28px 16px 48px; }
+    .section-title { margin:0 0 14px; font-size:1.35rem; color:var(--primary); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:28px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
+    .card h3 { margin:0 0 6px; font-size:1.1rem; color:var(--primary-2); }
+    .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    .store-contact { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; }
+    .store-contact a { text-decoration:none; padding:12px 18px; border-radius:12px; font-weight:700; background:var(--primary); color:#fff; }
+    .store-contact a.secondary { background:var(--accent); }
+    .store-contact a.social { background:#1f2937; }
+    footer { text-align:center; padding:20px 16px 32px; color:var(--muted); font-size:.9rem; }
   </style>
 </head>
 <body>
   <div id="splashScreen" aria-hidden="true">
-    <img
-      src="https://i.ibb.co/x8Cf7jm3/logo.png"
-      alt="شعار البَركةُ للعِطَارةِ والأعشَابِ"
-      class="splash-logo"
-      onerror="this.style.display='none'"
-    />
+    <img src="https://i.ibb.co/x8Cf7jm3/logo.png" alt="Logo" class="splash-logo" onerror="this.style.display='none'" />
     <p id="splashTitle" class="splash-title">البَركةُ للعِطَارةِ والأعشَابِ</p>
   </div>
-
   <header>
-    <img
-      src="https://i.ibb.co/x8Cf7jm3/logo.png"
-      alt="Al-Baraka Logo"
-      class="brand-logo"
-      onerror="this.style.display='none'"
-    />
-
+    <img src="https://i.ibb.co/x8Cf7jm3/logo.png" alt="Al-Baraka Logo" class="brand-logo" onerror="this.style.display='none'" />
     <div class="lang-wrap">
-      <label for="langSelect" style="position:absolute;left:-9999px;">Language</label>
       <select id="langSelect" class="lang-select" aria-label="Language switcher">
         <option value="ar">العربية</option>
-        <option value="kmr">Kurmancî</option>
         <option value="en">English</option>
-        <option value="fr">Français</option>
-        <option value="hy">Հայերեն</option>
-        <option value="syr">ܣܘܪܝܝܐ</option>
-        <option value="ckb">کوردی (سۆرانی)</option>
-        <option value="fa">فارسی</option>
+        <option value="kmr">Kurmancî</option>
+        <option value="ckb">کوردی</option>
         <option value="tr">Türkçe</option>
+        <option value="fa">فارسی</option>
+        <option value="fr">Français</option>
         <option value="es">Español</option>
       </select>
     </div>
-
     <h1 id="storeTitle">البَركةُ للعِطَارةِ والأعشَابِ</h1>
     <p id="storeTagline" class="tagline">الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ</p>
     <div id="storeAddress" class="address-line">الرقة — دوار الدلة، شارع القطار، بناية العطيش</div>
   </header>
-
   <main>
     <h2 id="catHeading" class="section-title">أقسام المتجر</h2>
-    <section class="grid" aria-label="Categories">
-      <article class="card">
-        <h3 id="cat1Title">الأعشاب والتوابل</h3>
-        <p id="cat1Desc">أعشاب طبيعية وتوابل مختارة بعناية يومياً.</p>
-      </article>
-      <article class="card">
-        <h3 id="cat2Title">الزيوت المعصورة على البارد</h3>
-        <p id="cat2Desc">زيوت سورية وهندية نقية للعناية والصحة.</p>
-      </article>
-      <article class="card">
-        <h3 id="cat3Title">العسل الطبيعي</h3>
-        <p id="cat3Desc">عسل خام بجودة عالية ومصدر موثوق.</p>
-      </article>
-      <article class="card">
-        <h3 id="cat4Title">المكسرات والبذور</h3>
-        <p id="cat4Desc">جوز، فستق، لوز، كاجو، صنوبر وبزر الكتان.</p>
-      </article>
+    <section class="grid">
+      <article class="card"><h3 id="cat1Title">الأعشاب والتوابل</h3><p id="cat1Desc">أعشاب طبيعية وتوابل مختارة بعناية يومياً.</p></article>
+      <article class="card"><h3 id="cat2Title">الزيوت المعصورة على البارد</h3><p id="cat2Desc">زيوت سورية وهندية نقية للعناية والصحة.</p></article>
+      <article class="card"><h3 id="cat3Title">العسل الطبيعي</h3><p id="cat3Desc">عسل خام بجودة عالية ومصدر موثوق.</p></article>
+      <article class="card"><h3 id="cat4Title">المكسرات والبذور</h3><p id="cat4Desc">جوز، فستق، لوز، كاجو، صنوبر وبزر الكتان.</p></article>
     </section>
-
-    <section class="store-contact" aria-label="Contact, Location and Social Media">
+    <section class="store-contact">
       <a id="callLink" href="tel:+963981404139">اتصال: +963 981 404 139</a>
       <a id="waLink" class="secondary" href="https://wa.me/963981404139" target="_blank" rel="noopener noreferrer">واتساب</a>
       <a id="mapLink" href="https://share.google/2q7lLpGPKo3DnPUVw" target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
@@ -288,72 +75,49 @@
       <a id="igLink" class="social" href="https://www.instagram.com/barka99999" target="_blank" rel="noopener noreferrer">إنستغرام</a>
     </section>
   </main>
-
-  <footer>
-    <span id="footerText">البَركةُ للعِطَارةِ والأعشَابِ — الرقة</span>
-  </footer>
-
+  <footer><span id="footerText">البَركةُ للعِطَارةِ والأعشَابِ — الرقة</span></footer>
   <script>
     const I18N = {
-      ar: {
-        dir: "rtl",
-        title: "البَركةُ للعِطَارةِ والأعشَابِ",
-        tagline: "الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ",
-        address: "الرقة — دوار الدلة، شارع القطار، بناية العطيش",
-        catHeading: "أقسام المتجر",
-        cat1Title: "الأعشاب والتوابل",
-        cat1Desc: "أعشاب طبيعية وتوابل مختارة بعناية يومياً.",
-        cat2Title: "الزيوت المعصورة على البارد",
-        cat2Desc: "زيوت سورية وهندية نقية للعناية والصحة.",
-        cat3Title: "العسل الطبيعي",
-        cat3Desc: "عسل خام بجودة عالية ومصدر موثوق.",
-        cat4Title: "المكسرات والبذور",
-        cat4Desc: "جوز، فستق، لوز، كاجو، صنوبر وبزر الكتان.",
-        call: "اتصال: +963 981 404 139",
-        wa: "واتساب",
-        map: "موقعنا على الخريطة",
-        fb: "فيسبوك",
-        ig: "إنستغرام",
-        footer: "البَركةُ للعِطَارةِ والأعشَابِ — الرقة"
-      },
-      kmr: {
-        dir: "ltr",
-        title: "Al-Baraka — Şînahî û Bîber",
-        tagline: "Bereketa ku mala te tijî dike",
-        address: "Reqa — Çerxerêya Dellê, Kolana Qîtarê, Avahiya El-Etîş",
-        catHeading: "Beşên Dikanê",
-        cat1Title: "Giyayên Xwezayî û Bîber",
-        cat1Desc: "Giyayên şîfayê û bîberên teze yên hilbijartî.",
-        cat2Title: "Rûnên Sar-Pêçandî",
-        cat2Desc: "Rûnên Sûrî û Hindî yên saf ji bo tenduristiyê.",
-        cat3Title: "Hingivê Xwezayî",
-        cat3Desc: "Hingivê xav bi kalîteya bilind.",
-        cat4Title: "Gûz, Fistiq û Tov",
-        cat4Desc: "Gûz, fistiq, behîv, kaju, qevdek û tovê ketanê.",
-        call: "Telefon: +963 981 404 139",
-        wa: "WhatsApp",
-        map: "Cihê me li Nexşeyê",
-        fb: "Facebook",
-        ig: "Instagram",
-        footer: "Al-Baraka — Reqa"
-      },
-      en: {
-        dir: "ltr",
-        title: "Al-Baraka Herbs & Spices",
-        tagline: "Blessings that fill your home",
-        address: "Raqqa — Dallah Roundabout, Train St, Al-Atish Bldg",
-        catHeading: "Store Categories",
-        cat1Title: "Herbs & Spices",
-        cat1Desc: "Natural herbs and freshly selected spices.",
-        cat2Title: "Cold-Pressed Oils",
-        cat2Desc: "Pure Syrian and Indian oils for wellness and care.",
-        cat3Title: "Natural Honey",
-        cat3Desc: "Raw honey from trusted sources.",
-        cat4Title: "Nuts & Seeds",
-        cat4Desc: "Walnuts, pistachios, almonds, cashews, pine nuts, flaxseed.",
-        call: "Call: +963 981 404 139",
-        wa: "WhatsApp",
-        map: "Location on Map",
-        fb: "Facebook",
-        ig: "Instagram",
-        footer: "Al-Baraka Herbs & Spices — Raqqa
+      ar: { dir:"rtl", title:"البَركةُ للعِطَارةِ والأعشَابِ", tagline:"الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ", address:"الرقة — دوار الدلة، شارع القطار، بناية العطيش", catHeading:"أقسام المتجر", cat1Title:"الأعشاب والتوابل", cat1Desc:"أعشاب طبيعية وتوابل مختارة بعناية يومياً.", cat2Title:"الزيوت المعصورة على البارد", cat2Desc:"زيوت سورية وهندية نقية للعناية والصحة.", cat3Title:"العسل الطبيعي", cat3Desc:"عسل خام بجودة عالية ومصدر موثوق.", cat4Title:"المكسرات والبذور", cat4Desc:"جوز، فستق، لوز، كاجو، صنوبر وبزر الكتان.", call:"اتصال: +963 981 404 139", wa:"واتساب", map:"موقعنا على الخريطة", fb:"فيسبوك", ig:"إنستغرام", footer:"البَركةُ للعِطَارةِ والأعشَابِ — الرقة" },
+      en: { dir:"ltr", title:"Al-Baraka Herbs & Spices", tagline:"Blessings that fill your home", address:"Raqqa — Dallah Roundabout, Train St, Al-Atish Bldg", catHeading:"Store Categories", cat1Title:"Herbs & Spices", cat1Desc:"Natural herbs and freshly selected spices.", cat2Title:"Cold-Pressed Oils", cat2Desc:"Pure Syrian and Indian oils.", cat3Title:"Natural Honey", cat3Desc:"Raw honey from trusted sources.", cat4Title:"Nuts & Seeds", cat4Desc:"Walnuts, pistachios, almonds, cashews, pine nuts, flaxseed.", call:"Call: +963 981 404 139", wa:"WhatsApp", map:"Location on Map", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka Herbs & Spices — Raqqa" },
+      kmr: { dir:"ltr", title:"Al-Baraka — Şînahî û Bîber", tagline:"Bereketa ku mala te tijî dike", address:"Reqa — Çerxerêya Dellê, Kolana Qîtarê", catHeading:"Beşên Dikanê", cat1Title:"Giyayên Xwezayî", cat1Desc:"Giyayên şîfayê û bîberên teze.", cat2Title:"Rûnên Sar-Pêçandî", cat2Desc:"Rûnên Sûrî û Hindî yên saf.", cat3Title:"Hingivê Xwezayî", cat3Desc:"Hingivê xav bi kalîte.", cat4Title:"Gûz û Tov", cat4Desc:"Gûz, fistiq, behîv û tovê ketanê.", call:"Telefon: +963 981 404 139", wa:"WhatsApp", map:"Nexşe", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Reqa" },
+      ckb: { dir:"rtl", title:"ئەلبەرەکە — گیا و بەهارات", tagline:"بەرەکەتێک کە ماڵەکەت پڕ دەکات", address:"ڕەققە — چوارڕێیانی دەللە، شەقامی شەمەندەفەر", catHeading:"بەشەکانی فرۆشگا", cat1Title:"گیا و بەهارات", cat1Desc:"گیای سروشتی و بەهارات.", cat2Title:"ڕۆنی گوشراوی سارد", cat2Desc:"ڕۆنی سووری و هیندی پاک.", cat3Title:"هەنگوینی سروشتی", cat3Desc:"هەنگوینی خاو.", cat4Title:"چەرەس و تۆو", cat4Desc:"گوێز، فستق، بادەم و کەتان.", call:"پەیوەندی: +963 981 404 139", wa:"WhatsApp", map:"نەخشە", fb:"Facebook", ig:"Instagram", footer:"ئەلبەرەکە — ڕەققە" },
+      tr: { dir:"ltr", title:"Al-Baraka Aktar ve Baharat", tagline:"Evinizi dolduran bereket", address:"Rakka — Dallah Kavşağı, Tren Cad.", catHeading:"Mağaza Bölümleri", cat1Title:"Bitkiler ve Baharatlar", cat1Desc:"Doğal bitkiler ve baharatlar.", cat2Title:"Soğuk Sıkım Yağlar", cat2Desc:"Saf Suriye ve Hint yağları.", cat3Title:"Doğal Bal", cat3Desc:"Ham bal.", cat4Title:"Kuruyemiş ve Tohumlar", cat4Desc:"Ceviz, fıstık, badem ve keten.", call:"Ara: +963 981 404 139", wa:"WhatsApp", map:"Harita", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Rakka" },
+      fa: { dir:"rtl", title:"البرکه — عطاری و گیاهان دارویی", tagline:"برکتی که خانه‌تان را پر می‌کند", address:"رقه — میدان دله، خیابان قطار", catHeading:"بخش‌های فروشگاه", cat1Title:"گیاهان و ادویه‌ها", cat1Desc:"گیاهان طبیعی و ادویه.", cat2Title:"روغن‌های پرس سرد", cat2Desc:"روغن‌های خالص سوری و هندی.", cat3Title:"عسل طبیعی", cat3Desc:"عسل خام.", cat4Title:"آجیل و دانه‌ها", cat4Desc:"گردو، پسته، بادام و کتان.", call:"تماس: +963 981 404 139", wa:"واتساپ", map:"نقشه", fb:"فیسبوک", ig:"اینستاگرام", footer:"البرکه — رقه" },
+      fr: { dir:"ltr", title:"Al-Baraka Herbes & Épices", tagline:"Une bénédiction qui remplit votre maison", address:"Raqqa — Rond-point Dallah", catHeading:"Catégories", cat1Title:"Herbes et épices", cat1Desc:"Herbes et épices naturelles.", cat2Title:"Huiles pressées à froid", cat2Desc:"Huiles pures.", cat3Title:"Miel naturel", cat3Desc:"Miel brut.", cat4Title:"Fruits secs", cat4Desc:"Noix, pistaches, amandes.", call:"Appeler : +963 981 404 139", wa:"WhatsApp", map:"Carte", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa" },
+      es: { dir:"ltr", title:"Al-Baraka Hierbas y Especias", tagline:"Bendición que llena tu hogar", address:"Raqqa — Rotonda Dallah", catHeading:"Categorías", cat1Title:"Hierbas y especias", cat1Desc:"Hierbas y especias naturales.", cat2Title:"Aceites prensados en frío", cat2Desc:"Aceites puros.", cat3Title:"Miel natural", cat3Desc:"Miel cruda.", cat4Title:"Frutos secos", cat4Desc:"Nueces, pistachos, almendras.", call:"Llamar: +963 981 404 139", wa:"WhatsApp", map:"Mapa", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa" }
+    };
+    const langSelect = document.getElementById("langSelect");
+    function applyLang(code) {
+      const t = I18N[code] || I18N.ar;
+      document.documentElement.lang = code;
+      document.documentElement.dir = t.dir;
+      langSelect.value = code;
+      for (const k of ["title","tagline","address","catHeading","cat1Title","cat1Desc","cat2Title","cat2Desc","cat3Title","cat3Desc","cat4Title","cat4Desc","call","wa","map","fb","ig","footer"]) {
+        const mapId = { title:"storeTitle", tagline:"storeTagline", address:"storeAddress", call:"callLink", wa:"waLink", map:"mapLink", fb:"fbLink", ig:"igLink", footer:"footerText" };
+        const el = document.getElementById(mapId[k] || k);
+        if (el) el.textContent = t[k];
+      }
+      document.getElementById("splashTitle").textContent = t.title;
+      document.title = t.title;
+      try { localStorage.setItem("alBarakaLang", code); } catch (_) {}
+    }
+    let saved = "ar";
+    try { saved = localStorage.getItem("alBarakaLang") || "ar"; } catch (_) {}
+    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
+    applyLang(saved);
+
+    const splash = document.getElementById("splashScreen");
+    function hideSplash() {
+      if (!splash) return;
+      splash.classList.add("hide");
+      setTimeout(() => splash.remove(), 400);
+    }
+    setTimeout(hideSplash, 700);
+    window.addEventListener("load", () => setTimeout(hideSplash, 400));
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
