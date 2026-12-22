@@ -8,7 +8,6 @@
   <meta name="theme-color" content="#14532d" />
   <style>
     #splashScreen { display: none !important; }
-
     :root {
       --bg:#efe7d8;
       --surface:#faf5ec;
@@ -25,12 +24,6 @@
     body { font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
     header, main, footer, section { max-width:100%; }
 
-    #splashScreen { position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:var(--surface); transition:opacity .35s ease,visibility .35s ease; }
-    #splashScreen.hide { opacity:0; visibility:hidden; pointer-events:none; display:none; }
-    .splash-logo { width:112px; height:112px; object-fit:contain; border-radius:24px; background:var(--surface); padding:10px; }
-    .splash-title { margin:0; font-size:1.35rem; font-weight:800; text-align:center; padding:0 16px; }
-
-    /* 1. واجهة المتجر كالسابق */
     header { position:relative; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:var(--surface); padding:72px 18px 34px; text-align:center; }
     .brand-logo { position:absolute; top:14px; inset-inline-start:14px; width:52px; height:52px; object-fit:contain; border-radius:12px; background:var(--surface); padding:4px; }
     .lang-wrap { position:absolute; top:14px; inset-inline-end:14px; }
@@ -46,21 +39,13 @@
     .mini-actions { display:flex; gap:6px; }
     .mini-btn { border:1px solid var(--border); background:var(--bg); color:var(--primary); border-radius:999px; padding:5px 11px; font-size:.8rem; font-weight:700; cursor:pointer; }
 
-    /* 2. الأقسام (قوائم منسدلة / أكورديون) */
     .accordion-list { display:grid; gap:8px; }
     details.cat-acc { border:1px solid var(--border); border-radius:12px; background:var(--bg); overflow:hidden; }
     details.cat-acc[open] { background:var(--surface); border-color:var(--primary-2); }
     summary.cat-summary {
-      list-style:none;
-      cursor:pointer;
-      padding:12px 14px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:10px;
-      font-weight:800;
-      color:var(--primary);
-      user-select:none;
+      list-style:none; cursor:pointer; padding:12px 14px;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      font-weight:800; color:var(--primary); user-select:none;
     }
     summary.cat-summary::-webkit-details-marker { display:none; }
     .cat-left { display:flex; align-items:center; gap:8px; }
@@ -79,20 +64,17 @@
     .prod-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px; font-size:.79rem; color:var(--muted); }
     .prod-price { font-weight:700; color:var(--primary-2); }
 
-    /* 3. البحث */
     .search-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
     .search-input, .filter-select { padding:10px 13px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.92rem; }
     .search-input { flex:1; min-width:190px; }
     .clear-btn { border:1px solid var(--border); background:var(--surface-2); color:var(--primary); border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer; }
     .search-status { margin:8px 0 0; font-size:.86rem; color:var(--muted); }
 
-    /* 4. ساعات العمل والملاحظات */
     .info-box { background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:15px; display:grid; gap:8px; }
     .info-row { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:baseline; }
     .info-label { font-weight:800; color:var(--primary); font-size:.94rem; }
     .info-text { color:var(--text); font-size:.92rem; }
 
-    /* 5. الروابط */
     .store-contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; }
     @media (min-width:640px) { .store-contact { grid-template-columns:repeat(4,minmax(0,1fr)); } }
     .store-contact a { text-align:center; text-decoration:none; padding:11px 12px; border-radius:12px; font-weight:700; font-size:.92rem; background:var(--primary); color:var(--surface); }
@@ -103,12 +85,6 @@
   </style>
 </head>
 <body>
-  <div id="splashScreen" aria-hidden="true">
-    <img src="https://i.ibb.co/x8Cf7jm3/logo.png" alt="Logo" class="splash-logo" onerror="this.style.display='none'" />
-    <p id="splashTitle" class="splash-title">البَركةُ للعِطَارةِ والأعشَابِ</p>
-  </div>
-
-  <!-- 1. واجهة المتجر -->
   <header>
     <img src="https://i.ibb.co/x8Cf7jm3/logo.png" alt="Al-Baraka Logo" class="brand-logo" onerror="this.style.display='none'" />
     <div class="lang-wrap">
@@ -132,7 +108,6 @@
   </header>
 
   <main>
-    <!-- 2. الأقسام (كل قسم قائمة منسدلة) -->
     <section class="block" aria-label="أقسام المتجر">
       <div class="section-head">
         <h2 id="catHeading" class="section-title">أقسام المتجر</h2>
@@ -141,12 +116,9 @@
           <button type="button" id="collapseAllBtn" class="mini-btn">طي الكل</button>
         </div>
       </div>
-      <div id="categoriesAccordion" class="accordion-list" aria-live="polite">
-        <p style="color:var(--muted); margin:0;">جاري تحميل الأقسام والمنتجات...</p>
-      </div>
+      <div id="categoriesAccordion" class="accordion-list" aria-live="polite"></div>
     </section>
 
-    <!-- 3. البحث -->
     <section class="block" aria-label="البحث في المنتجات">
       <h2 id="searchHeading" class="section-title">البحث</h2>
       <div class="search-row">
@@ -159,7 +131,6 @@
       <p id="searchStatus" class="search-status"></p>
     </section>
 
-    <!-- 4. ساعات العمل والملاحظات -->
     <section class="info-box" aria-label="ساعات العمل والملاحظات">
       <div class="info-row">
         <span id="hoursLabel" class="info-label">ساعات العمل والرد على الزبائن:</span>
@@ -171,7 +142,6 @@
       </div>
     </section>
 
-    <!-- 5. الروابط -->
     <section class="store-contact" aria-label="روابط التواصل">
       <a id="waLink" class="secondary" href="https://wa.me/963981404139" target="_blank" rel="noopener noreferrer">واتساب</a>
       <a id="mapLink" href="https://share.google/2q7lLpGPKo3DnPUVw" target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
@@ -185,14 +155,37 @@
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQupB-uZvxui9EEujNqrErYvNTie325CNQ8rZKqBWpw-e6Fj7DHxugnc9q4Lh4Bggh-lulOTp6H6F7Z/pub?output=csv";
 
-    const splash = document.getElementById("splashScreen");
-    function hideSplash() {
-      if (!splash) return;
-      splash.classList.add("hide");
-      splash.style.display = "none";
-    }
-    setTimeout(hideSplash, 900);
-    window.addEventListener("load", () => setTimeout(hideSplash, 300));
+    const FALLBACK_PRODUCTS = [
+      { name:"بابونج", category:"الأعشاب", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"زعتر بري", category:"الأعشاب", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"قسط هندي", category:"الأعشاب", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"عرق السوس", category:"الأعشاب", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"كمون مطحون", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"فلفل أسود", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"كركم", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"بابريكا", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"قرفة عيدان", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"هيل حب", category:"التوابل والبهارات", price:"", weight:"50 غ", status:"متوفر" },
+      { name:"بهارات مشكلة", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
+      { name:"زيت عفريني", category:"الزيوت الطبيعية", price:"", weight:"1 لتر", status:"متوفر" },
+      { name:"زيت اللوز الحلو", category:"الزيوت الطبيعية", price:"", weight:"100 مل", status:"متوفر" },
+      { name:"زيت اللوز المر", category:"الزيوت الطبيعية", price:"", weight:"100 مل", status:"متوفر" },
+      { name:"زيت الخروع", category:"الزيوت الطبيعية", price:"", weight:"100 مل", status:"متوفر" },
+      { name:"عسل طبيعي", category:"العسل والدبس", price:"", weight:"1 كغ", status:"متوفر" },
+      { name:"دبس خرنوب", category:"العسل والدبس", price:"", weight:"500 غ", status:"متوفر" },
+      { name:"دبس رمان", category:"العسل والدبس", price:"", weight:"500 مل", status:"متوفر" },
+      { name:"جوز بلدي", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
+      { name:"جوز أمريكي", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
+      { name:"فستق حلبي", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
+      { name:"لوز", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
+      { name:"كاجو", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
+      { name:"صنوبر", category:"المكسرات والبذور", price:"", weight:"250 غ", status:"متوفر" },
+      { name:"فستق بلدي", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
+      { name:"بزر الكتان", category:"المكسرات والبذور", price:"", weight:"250 غ", status:"متوفر" },
+      { name:"خلطة سمن ومقويات", category:"الخلطات", price:"", weight:"500 غ", status:"متوفر" },
+      { name:"صابون غار", category:"المستحضرات والصابون", price:"", weight:"قطعة", status:"متوفر" },
+      { name:"صابون زيت الزيتون", category:"المستحضرات والصابون", price:"", weight:"قطعة", status:"متوفر" }
+    ];
 
     const I18N = {
       ar: { dir:"rtl", title:"البَركةُ للعِطَارةِ والأعشَابِ", tagline:"الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ", address:"الرقة — دوار الدلة، شارع القطار، بناية العطيش", catHeading:"أقسام المتجر", searchHeading:"البحث", expandAll:"فتح الكل", collapseAll:"طي الكل", clearBtn:"مسح", searchPlaceholder:"ابحث عن منتج...", allCats:"كل الأقسام", askPrice:"حسب السوق / واتساب", hoursLabel:"ساعات العمل والرد على الزبائن:", hoursText:"من 07:00 صباحاً إلى 07:00 مساءً (عدا يوم الجمعة)", priceLabel:"ملاحظة الأسعار:", priceText:"الأسعار متغيرة وغير ثابتة حسب السوق والوزن؛ يُرجى الاستفسار عبر واتساب.", wa:"واتساب", map:"موقعنا على الخريطة", fb:"فيسبوك", ig:"إنستغرام", footer:"البَركةُ للعِطَارةِ والأعشَابِ — الرقة", noResults:"لا توجد منتجات مطابقة.", itemsLabel:"صنف", resultsPrefix:"النتائج:" },
@@ -258,4 +251,164 @@
       sel.value = categories.includes(current) ? current : "";
     }
 
-    function renderAccordion(forceOpen = null
+    function renderAccordion(forceOpen = null) {
+      const container = document.getElementById("categoriesAccordion");
+      const statusEl = document.getElementById("searchStatus");
+      const t = I18N[currentLang] || I18N.ar;
+      const q = normText(document.getElementById("searchInput").value).toLowerCase();
+      const selectedCat = normText(document.getElementById("catFilter").value);
+      const isFiltering = Boolean(q || selectedCat);
+
+      const filtered = allProducts.filter(p =>
+        (!selectedCat || p.category === selectedCat) &&
+        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.weight.toLowerCase().includes(q))
+      );
+
+      const grouped = new Map();
+      for (const p of filtered) {
+        const cat = p.category || t.allCats;
+        if (!grouped.has(cat)) grouped.set(cat, []);
+        grouped.get(cat).push(p);
+      }
+
+      if (!grouped.size) {
+        container.innerHTML = `<p style="color:var(--muted); margin:0;">${t.noResults}</p>`;
+        statusEl.textContent = `${t.resultsPrefix} 0`;
+        return;
+      }
+
+      statusEl.textContent = isFiltering ? `${t.resultsPrefix} ${filtered.length} ${t.itemsLabel} (${grouped.size})` : "";
+
+      const html = [];
+      for (const [cat, items] of grouped.entries()) {
+        const isOpen = forceOpen !== null ? forceOpen : (isFiltering ? true : Boolean(openState.get(cat)));
+        openState.set(cat, isOpen);
+
+        const cards = items.map(p => {
+          const priceNum = parseFloat(String(p.price).replace(/[^\d.]/g, ""));
+          const priceDisplay = (!priceNum || priceNum === 0) ? t.askPrice : p.price;
+          return `
+            <article class="prod-card">
+              <div class="prod-top">
+                <span class="prod-cat">${p.category}</span>
+                ${p.status ? `<span class="prod-status">${p.status}</span>` : ""}
+              </div>
+              <h3 class="prod-name">${p.name}</h3>
+              <div class="prod-meta">
+                <span class="prod-price">${priceDisplay}</span>
+                ${p.weight ? `<span>${p.weight}</span>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        html.push(`
+          <details class="cat-acc" data-cat="${cat}" ${isOpen ? "open" : ""}>
+            <summary class="cat-summary">
+              <span class="cat-left">
+                <span>${cat}</span>
+                <span class="cat-count">${items.length} ${t.itemsLabel}</span>
+              </span>
+              <span class="cat-arrow" aria-hidden="true">▾</span>
+            </summary>
+            <div class="cat-body">
+              <div class="products-grid">${cards}</div>
+            </div>
+          </details>
+        `);
+      }
+
+      container.innerHTML = html.join("");
+      container.querySelectorAll("details.cat-acc").forEach(el => {
+        el.addEventListener("toggle", () => openState.set(el.dataset.cat, el.open));
+      });
+    }
+
+    function setProducts(items) {
+      allProducts = dedupeProducts(items);
+      categories = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
+      renderFilterOptions();
+      renderAccordion(false);
+    }
+
+    async function loadProducts() {
+      setProducts(FALLBACK_PRODUCTS);
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const url = SHEET_CSV_URL + (SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        if (!res.ok) return;
+        const rows = parseCSV(await res.text());
+        if (rows.length <= 1) return;
+        const parsed = rows.slice(1).map(r => ({
+          name: normText(r[0]),
+          category: normText(r[1]),
+          price: normText(r[2]),
+          weight: normText(r[3]),
+          status: normText(r[4])
+        })).filter(p => p.name);
+        if (parsed.length) setProducts(parsed);
+      } catch (_) {
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function applyLang(code) {
+      currentLang = code;
+      const t = I18N[code] || I18N.ar;
+      document.documentElement.lang = code;
+      document.documentElement.dir = t.dir;
+      langSelect.value = code;
+
+      const mapId = {
+        title:"storeTitle", tagline:"storeTagline", address:"storeAddress",
+        catHeading:"catHeading", searchHeading:"searchHeading",
+        expandAll:"expandAllBtn", collapseAll:"collapseAllBtn", clearBtn:"clearSearchBtn",
+        hoursLabel:"hoursLabel", hoursText:"hoursText", priceLabel:"priceLabel", priceText:"priceText",
+        wa:"waLink", map:"mapLink", fb:"fbLink", ig:"igLink", footer:"footerText"
+      };
+      for (const [k, id] of Object.entries(mapId)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t[k];
+      }
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.title = t.title;
+
+      renderFilterOptions();
+      if (allProducts.length) renderAccordion();
+      try { localStorage.setItem("alBarakaLang", code); } catch (_) {}
+    }
+
+    let saved = "ar";
+    try { saved = localStorage.getItem("alBarakaLang") || "ar"; } catch (_) {}
+
+    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
+    document.getElementById("searchInput").addEventListener("input", () => renderAccordion());
+    document.getElementById("catFilter").addEventListener("change", () => {
+      const cat = normText(document.getElementById("catFilter").value);
+      if (cat) openState.set(cat, true);
+      renderAccordion();
+    });
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("catFilter").value = "";
+      renderAccordion(false);
+    });
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      categories.forEach(c => openState.set(c, true));
+      renderAccordion(true);
+    });
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      categories.forEach(c => openState.set(c, false));
+      renderAccordion(false);
+    });
+
+    applyLang(saved);
+    loadProducts();
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  </script>
+</body>
+</html>
