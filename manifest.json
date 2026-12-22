@@ -1,11 +1,24 @@
 {
   "name": "البَركةُ للعِطَارةِ والأعشَابِ",
   "short_name": "البركة",
+  "description": "متجر البَركةُ للعِطَارةِ والأعشَابِ — الرقة",
   "start_url": "/al-baraka-store/",
   "scope": "/al-baraka-store/",
   "display": "standalone",
   "background_color": "#f5f0e1",
   "theme_color": "#1b4d2e",
   "lang": "ar",
-  "dir": "rtl"
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/x8Cf7jm3/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://i.ibb.co/x8Cf7jm3/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
