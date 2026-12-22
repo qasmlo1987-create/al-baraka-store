@@ -7,36 +7,36 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#14532d" />
   <style>
-    :root { --bg:#f6f8f6; --surface:#fff; --primary:#14532d; --primary-2:#166534; --accent:#b45309; --text:#111827; --muted:#4b5563; --border:#d1d5db; }
+    :root { --bg:#efe7d8; --surface:#faf5ec; --surface-2:#e5d8c3; --primary:#14532d; --primary-2:#166534; --accent:#b45309; --text:#18201b; --muted:#4b554e; --border:#cbbba3; }
     *, *::before, *::after { box-sizing:border-box; }
     html, body { width:100%; max-width:100%; overflow-x:clip; margin:0; padding:0; }
     body { font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
     header, main, footer, section { max-width:100%; }
-    #splashScreen { position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:#fff; transition:opacity .35s ease,visibility .35s ease; }
+    #splashScreen { position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:var(--surface); transition:opacity .35s ease,visibility .35s ease; }
     #splashScreen.hide { opacity:0; visibility:hidden; pointer-events:none; }
-    .splash-logo { width:112px; height:112px; object-fit:contain; border-radius:24px; background:rgba(255,255,255,.95); padding:10px; }
+    .splash-logo { width:112px; height:112px; object-fit:contain; border-radius:24px; background:var(--surface); padding:10px; }
     .splash-title { margin:0; font-size:1.35rem; font-weight:800; text-align:center; padding:0 16px; }
-    header { position:relative; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:#fff; padding:76px 20px 36px; text-align:center; }
-    .brand-logo { position:absolute; top:14px; inset-inline-start:14px; width:52px; height:52px; object-fit:contain; border-radius:12px; background:rgba(255,255,255,.92); padding:4px; }
+    header { position:relative; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:var(--surface); padding:76px 20px 36px; text-align:center; }
+    .brand-logo { position:absolute; top:14px; inset-inline-start:14px; width:52px; height:52px; object-fit:contain; border-radius:12px; background:var(--surface); padding:4px; }
     .lang-wrap { position:absolute; top:14px; inset-inline-end:14px; }
-    .lang-select { padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.35); background:#fff; color:var(--text); font-weight:700; font-size:14px; }
+    .lang-select { padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--primary); font-weight:700; font-size:14px; }
     h1 { margin:0 0 8px; font-size:clamp(1.5rem,3.5vw,2.3rem); }
     .tagline { margin:0 auto 14px; max-width:680px; opacity:.95; }
-    .address-line { display:inline-block; background:rgba(255,255,255,.14); padding:6px 14px; border-radius:999px; font-size:.95rem; }
+    .address-line { display:inline-block; background:rgba(250,245,236,.16); border:1px solid rgba(250,245,236,.28); padding:6px 14px; border-radius:999px; font-size:.95rem; }
     main { max-width:1040px; margin:0 auto; padding:28px 16px 48px; }
     .section-title { margin:0 0 14px; font-size:1.35rem; color:var(--primary); }
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:24px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
     .card h3 { margin:0 0 6px; font-size:1.1rem; color:var(--primary-2); }
     .card p { margin:0; color:var(--muted); font-size:.95rem; }
-    .info-box { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:24px; display:grid; gap:10px; }
+    .info-box { background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:24px; display:grid; gap:10px; }
     .info-row { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; }
     .info-label { font-weight:800; color:var(--primary); }
     .info-text { color:var(--text); font-size:.96rem; }
     .store-contact { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; }
-    .store-contact a { text-decoration:none; padding:12px 18px; border-radius:12px; font-weight:700; background:var(--primary); color:#fff; }
+    .store-contact a { text-decoration:none; padding:12px 18px; border-radius:12px; font-weight:700; background:var(--primary); color:var(--surface); }
     .store-contact a.secondary { background:var(--accent); }
-    .store-contact a.social { background:#1f2937; }
+    .store-contact a.social { background:#27382e; }
     footer { text-align:center; padding:20px 16px 32px; color:var(--muted); font-size:.9rem; }
   </style>
 </head>
@@ -86,8 +86,7 @@
     <section class="store-contact">
       <a id="waLink" class="secondary" href="https://wa.me/963981404139" target="_blank" rel="noopener noreferrer">واتساب</a>
       <a id="mapLink" href="https://share.google/2q7lLpGPKo3DnPUVw" target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
-      <a id="fbLink" class="social" href="https://www.facebook.com/share/1L4gGQt1rM/
-" target="_blank" rel="noopener noreferrer">فيسبوك</a>
+      <a id="fbLink" class="social" href="https://www.facebook.com/share/1L4gGQt1rM/" target="_blank" rel="noopener noreferrer">فيسبوك</a>
       <a id="igLink" class="social" href="https://www.instagram.com/barka99999" target="_blank" rel="noopener noreferrer">إنستغرام</a>
     </section>
   </main>
