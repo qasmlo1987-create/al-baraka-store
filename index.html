@@ -28,11 +28,49 @@
       line-height: 1.6;
     }
 
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #ffffff;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #splashScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .splash-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 0 16px;
+    }
+
     header {
       position: relative;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #ffffff;
-      padding: 72px 20px 36px;
+      padding: 76px 20px 36px;
       text-align: center;
     }
 
@@ -165,16 +203,26 @@
   </style>
 </head>
 <body>
+  <div id="splashScreen" aria-hidden="true">
+    <img
+      src="PUT_DIRECT_LOGO_URL_HERE"
+      alt="شعار البَركةُ للعِطَارةِ والأعشَابِ"
+      class="splash-logo"
+      onerror="this.style.display='none'"
+    />
+    <p id="splashTitle" class="splash-title">البَركةُ للعِطَارةِ والأعشَابِ</p>
+  </div>
+
   <header>
     <img
-      src="logo.png"
+      src="PUT_DIRECT_LOGO_URL_HERE"
       alt="Al-Baraka Logo"
       class="brand-logo"
       onerror="this.style.display='none'"
     />
 
     <div class="lang-wrap">
-      <label for="langSelect" class="sr-only" style="position:absolute;left:-9999px;">Language</label>
+      <label for="langSelect" style="position:absolute;left:-9999px;">Language</label>
       <select id="langSelect" class="lang-select" aria-label="Language switcher">
         <option value="ar">العربية</option>
         <option value="kmr">Kurmancî</option>
@@ -430,6 +478,7 @@
       langSelect.value = code;
 
       document.title = t.title;
+      document.getElementById("splashTitle").textContent = t.title;
       document.getElementById("storeTitle").textContent = t.title;
       document.getElementById("storeTagline").textContent = t.tagline;
       document.getElementById("storeAddress").textContent = t.address;
@@ -452,6 +501,18 @@
 
     langSelect.addEventListener("change", (e) => applyLang(e.target.value));
     applyLang(savedLang);
+
+    const splashScreen = document.getElementById("splashScreen");
+    function hideSplash() {
+      if (!splashScreen) return;
+      setTimeout(() => splashScreen.classList.add("hide"), 900);
+    }
+
+    if (document.readyState === "complete") {
+      hideSplash();
+    } else {
+      window.addEventListener("load", hideSplash);
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
