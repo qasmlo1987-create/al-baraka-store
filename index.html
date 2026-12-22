@@ -18,14 +18,27 @@
       --border: #d1d5db;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+    }
+
+    header, main, footer, section {
+      max-width: 100%;
     }
 
     #splashScreen {
@@ -190,6 +203,10 @@
       background: var(--accent);
     }
 
+    .store-contact a.social {
+      background: #1f2937;
+    }
+
     .store-contact a:hover {
       opacity: 0.92;
     }
@@ -263,10 +280,12 @@
       </article>
     </section>
 
-    <section class="store-contact" aria-label="Contact and Location">
+    <section class="store-contact" aria-label="Contact, Location and Social Media">
       <a id="callLink" href="tel:+963981404139">اتصال: +963 981 404 139</a>
       <a id="waLink" class="secondary" href="https://wa.me/963981404139" target="_blank" rel="noopener noreferrer">واتساب</a>
       <a id="mapLink" href="https://share.google/2q7lLpGPKo3DnPUVw" target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
+      <a id="fbLink" class="social" href="https://www.facebook.com/barka99999" target="_blank" rel="noopener noreferrer">فيسبوك</a>
+      <a id="igLink" class="social" href="https://www.instagram.com/barka99999" target="_blank" rel="noopener noreferrer">إنستغرام</a>
     </section>
   </main>
 
@@ -293,6 +312,8 @@
         call: "اتصال: +963 981 404 139",
         wa: "واتساب",
         map: "موقعنا على الخريطة",
+        fb: "فيسبوك",
+        ig: "إنستغرام",
         footer: "البَركةُ للعِطَارةِ والأعشَابِ — الرقة"
       },
       kmr: {
@@ -312,6 +333,8 @@
         call: "Telefon: +963 981 404 139",
         wa: "WhatsApp",
         map: "Cihê me li Nexşeyê",
+        fb: "Facebook",
+        ig: "Instagram",
         footer: "Al-Baraka — Reqa"
       },
       en: {
@@ -331,194 +354,6 @@
         call: "Call: +963 981 404 139",
         wa: "WhatsApp",
         map: "Location on Map",
-        footer: "Al-Baraka Herbs & Spices — Raqqa"
-      },
-      fr: {
-        dir: "ltr",
-        title: "Al-Baraka Herbes & Épices",
-        tagline: "Une bénédiction qui remplit votre maison",
-        address: "Raqqa — Rond-point Dallah, Rue du Train, Imm. Al-Atish",
-        catHeading: "Catégories de la boutique",
-        cat1Title: "Herbes et épices",
-        cat1Desc: "Herbes naturelles et épices sélectionnées chaque jour.",
-        cat2Title: "Huiles pressées à froid",
-        cat2Desc: "Huiles syriennes et indiennes pures.",
-        cat3Title: "Miel naturel",
-        cat3Desc: "Miel brut de qualité supérieure.",
-        cat4Title: "Fruits secs et graines",
-        cat4Desc: "Noix, pistaches, amandes, noix de cajou, pignons, lin.",
-        call: "Appeler : +963 981 404 139",
-        wa: "WhatsApp",
-        map: "Voir sur la carte",
-        footer: "Al-Baraka Herbes & Épices — Raqqa"
-      },
-      hy: {
-        dir: "ltr",
-        title: "Ալ-Բարաքա — Խոտաբույսեր և Համեմունքներ",
-        tagline: "Օրհնություն, որը լցնում է ձեր տունը",
-        address: "Ռաքքա — Դալլահ շրջան, Գնացքի փողոց, Ալ-Աթիշ շենք",
-        catHeading: "Խանութի բաժիններ",
-        cat1Title: "Խոտաբույսեր և համեմունքներ",
-        cat1Desc: "Բնական խոտաբույսեր և ընտրված համեմունքներ։",
-        cat2Title: "Սառը մամլման յուղեր",
-        cat2Desc: "Մաքուր սիրիական և հնդկական յուղեր։",
-        cat3Title: "Բնական մեղր",
-        cat3Desc: "Որակյալ հում մեղր վստահելի աղբյուրից։",
-        cat4Title: "Ընդեղեն և սերմեր",
-        cat4Desc: "Ընկույզ, պիստակ, նուշ, հնդկական ընկույզ, կտավատ։",
-        call: "Զանգահարել՝ +963 981 404 139",
-        wa: "WhatsApp",
-        map: "Քարտեզի հղում",
-        footer: "Ալ-Բարաքա — Ռաքքա"
-      },
-      syr: {
-        dir: "rtl",
-        title: "ܐܠ-ܒܪܟܐ — ܥܣܒܐ ܘܒܗܪ̈ܬܐ",
-        tagline: "ܒܘܪܟܬܐ ܕܡܠܝܐ ܒܝܬܟ",
-        address: "ܪܩܐ — ܕܘܐܪ ܐܠܕܠܐ، ܫܪܥܐ ܕܩܛܪܐ",
-        catHeading: "ܡܢܘ̈ܬܐ ܕܚܢܘܬܐ",
-        cat1Title: "ܥܣܒܐ ܘܒܗܪ̈ܬܐ",
-        cat1Desc: "ܥܣܒܐ ܟܝܢܝܐ ܘܒܗܪ̈ܬܐ ܓܒܝܐ.",
-        cat2Title: "ܡܫܚܐ ܕܥܨܝܪ̈ܐ ܒܩܪܝܪܘܬܐ",
-        cat2Desc: "ܡܫܚܐ ܣܘܪ̈ܝܐ ܘܗܢܕ̈ܝܐ ܕܟܝܐ.",
-        cat3Title: "ܕܒܫܐ ܟܝܢܝܐ",
-        cat3Desc: "ܕܒܫܐ ܕܐܝܬ ܠܗ ܛܒܘܬܐ ܪܒܬܐ.",
-        cat4Title: "ܦܐܪ̈ܐ ܝܒܝܫܐ ܘܙܪ̈ܥܐ",
-        cat4Desc: "ܓܘܙܐ، ܦܣܬܩܐ، ܠܘܙܐ ܘܙܪܥܐ ܕܟܬܢܐ.",
-        call: "ܩܪܝ: +963 981 404 139",
-        wa: "WhatsApp",
-        map: "ܐܬܪܐ ܒܟܪܛܝܣܐ",
-        footer: "ܐܠ-ܒܪܟܐ — ܪܩܐ"
-      },
-      ckb: {
-        dir: "rtl",
-        title: "ئەلبەرەکە — گیا و بەهارات",
-        tagline: "بەرەکەتێک کە ماڵەکەت پڕ دەکات",
-        address: "ڕەققە — چوارڕێیانی دەللە، شەقامی شەمەندەفەر، بینای عەتیش",
-        catHeading: "بەشەکانی فرۆشگا",
-        cat1Title: "گیا و بەهارات",
-        cat1Desc: "گیای سروشتی و بەهاراتی هەڵبژێردراوی ڕۆژانە.",
-        cat2Title: "ڕۆنی گوشراوی سارد",
-        cat2Desc: "ڕۆنی سووری و هیندی پاک بۆ تەندروستی.",
-        cat3Title: "هەنگوینی سروشتی",
-        cat3Desc: "هەنگوینی خاو بە کوالێتی بەرز.",
-        cat4Title: "چەرەس و تۆو",
-        cat4Desc: "گوێز، فستق، بادەم، کاژوو، سنەوبەر و تۆوی کەتان.",
-        call: "پەیوەندی: +963 981 404 139",
-        wa: "WhatsApp",
-        map: "شوێنمان لە نەخشە",
-        footer: "ئەلبەرەکە — ڕەققە"
-      },
-      fa: {
-        dir: "rtl",
-        title: "البرکه — عطاری و گیاهان دارویی",
-        tagline: "برکتی که خانه‌تان را پر می‌کند",
-        address: "رقه — میدان دله، خیابان قطار، ساختمان العطیش",
-        catHeading: "بخش‌های فروشگاه",
-        cat1Title: "گیاهان و ادویه‌ها",
-        cat1Desc: "گیاهان طبیعی و ادویه‌های تازه منتخب.",
-        cat2Title: "روغن‌های پرس سرد",
-        cat2Desc: "روغن‌های خالص سوری و هندی.",
-        cat3Title: "عسل طبیعی",
-        cat3Desc: "عسل خام با کیفیت و اصالت مطمئن.",
-        cat4Title: "آجیل و دانه‌ها",
-        cat4Desc: "گردو، پسته، بادام، بادام هندی، کاج و بذر کتان.",
-        call: "تماس: +963 981 404 139",
-        wa: "واتساپ",
-        map: "موقعیت روی نقشه",
-        footer: "البرکه — رقه"
-      },
-      tr: {
-        dir: "ltr",
-        title: "Al-Baraka Aktar ve Baharat",
-        tagline: "Evinizi dolduran bereket",
-        address: "Rakka — Dallah Kavşağı, Tren Cad., Al-Atish Binasi",
-        catHeading: "Mağaza Bölümleri",
-        cat1Title: "Bitkiler ve Baharatlar",
-        cat1Desc: "Doğal bitkiler ve günlük seçilmiş baharatlar.",
-        cat2Title: "Soğuk Sıkım Yağlar",
-        cat2Desc: "Saf Suriye ve Hint yağları.",
-        cat3Title: "Doğal Bal",
-        cat3Desc: "Güvenilir kaynaklı ham bal.",
-        cat4Title: "Kuruyemiş ve Tohumlar",
-        cat4Desc: "Ceviz, Antep fıstığı, badem, kaju, çam fıstığı, keten tohumu.",
-        call: "Ara: +963 981 404 139",
-        wa: "WhatsApp",
-        map: "Haritada Konum",
-        footer: "Al-Baraka — Rakka"
-      },
-      es: {
-        dir: "ltr",
-        title: "Al-Baraka Hierbas y Especias",
-        tagline: "Bendición que llena tu hogar",
-        address: "Raqqa — Rotonda Dallah, Calle del Tren, Edif. Al-Atish",
-        catHeading: "Categorías de la tienda",
-        cat1Title: "Hierbas y especias",
-        cat1Desc: "Hierbas naturales y especias seleccionadas a diario.",
-        cat2Title: "Aceites prensados en frío",
-        cat2Desc: "Aceites puros sirios e indios.",
-        cat3Title: "Miel natural",
-        cat3Desc: "Miel cruda de origen confiable.",
-        cat4Title: "Frutos secos y semillas",
-        cat4Desc: "Nueces, pistachos, almendras, anacardos, piñones, lino.",
-        call: "Llamar: +963 981 404 139",
-        wa: "WhatsApp",
-        map: "Ubicación en el mapa",
-        footer: "Al-Baraka — Raqqa"
-      }
-    };
-
-    const langSelect = document.getElementById("langSelect");
-    const savedLang = localStorage.getItem("alBarakaLang") || "ar";
-
-    function applyLang(code) {
-      const t = I18N[code] || I18N.ar;
-      document.documentElement.lang = code;
-      document.documentElement.dir = t.dir;
-      langSelect.value = code;
-
-      document.title = t.title;
-      document.getElementById("splashTitle").textContent = t.title;
-      document.getElementById("storeTitle").textContent = t.title;
-      document.getElementById("storeTagline").textContent = t.tagline;
-      document.getElementById("storeAddress").textContent = t.address;
-      document.getElementById("catHeading").textContent = t.catHeading;
-      document.getElementById("cat1Title").textContent = t.cat1Title;
-      document.getElementById("cat1Desc").textContent = t.cat1Desc;
-      document.getElementById("cat2Title").textContent = t.cat2Title;
-      document.getElementById("cat2Desc").textContent = t.cat2Desc;
-      document.getElementById("cat3Title").textContent = t.cat3Title;
-      document.getElementById("cat3Desc").textContent = t.cat3Desc;
-      document.getElementById("cat4Title").textContent = t.cat4Title;
-      document.getElementById("cat4Desc").textContent = t.cat4Desc;
-      document.getElementById("callLink").textContent = t.call;
-      document.getElementById("waLink").textContent = t.wa;
-      document.getElementById("mapLink").textContent = t.map;
-      document.getElementById("footerText").textContent = t.footer;
-
-      localStorage.setItem("alBarakaLang", code);
-    }
-
-    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
-    applyLang(savedLang);
-
-    const splashScreen = document.getElementById("splashScreen");
-    function hideSplash() {
-      if (!splashScreen) return;
-      setTimeout(() => splashScreen.classList.add("hide"), 900);
-    }
-
-    if (document.readyState === "complete") {
-      hideSplash();
-    } else {
-      window.addEventListener("load", hideSplash);
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
-      });
-    }
-  </script>
-</body>
-</html>
+        fb: "Facebook",
+        ig: "Instagram",
+        footer: "Al-Baraka Herbs & Spices — Raqqa
