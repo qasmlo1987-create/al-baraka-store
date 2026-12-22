@@ -7,7 +7,17 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#14532d" />
   <style>
-    :root { --bg:#efe7d8; --surface:#faf5ec; --surface-2:#e5d8c3; --primary:#14532d; --primary-2:#166534; --accent:#b45309; --text:#18201b; --muted:#4b554e; --border:#cbbba3; }
+    :root {
+      --bg:#efe7d8;
+      --surface:#faf5ec;
+      --surface-2:#e5d8c3;
+      --primary:#14532d;
+      --primary-2:#166534;
+      --accent:#b45309;
+      --text:#18201b;
+      --muted:#4b554e;
+      --border:#cbbba3;
+    }
     *, *::before, *::after { box-sizing:border-box; }
     html, body { width:100%; max-width:100%; overflow-x:clip; margin:0; padding:0; scroll-behavior:smooth; }
     body { font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
@@ -18,6 +28,7 @@
     .splash-logo { width:112px; height:112px; object-fit:contain; border-radius:24px; background:var(--surface); padding:10px; }
     .splash-title { margin:0; font-size:1.35rem; font-weight:800; text-align:center; padding:0 16px; }
 
+    /* 1. واجهة المتجر كالسابق */
     header { position:relative; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:var(--surface); padding:72px 18px 34px; text-align:center; }
     .brand-logo { position:absolute; top:14px; inset-inline-start:14px; width:52px; height:52px; object-fit:contain; border-radius:12px; background:var(--surface); padding:4px; }
     .lang-wrap { position:absolute; top:14px; inset-inline-end:14px; }
@@ -26,40 +37,67 @@
     .tagline { margin:0 auto 12px; max-width:680px; opacity:.95; }
     .address-line { display:inline-block; background:rgba(250,245,236,.16); border:1px solid rgba(250,245,236,.28); padding:6px 14px; border-radius:999px; font-size:.92rem; }
 
-    main { max-width:1040px; margin:0 auto; padding:22px 14px 48px; }
-    .block { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:16px; }
-    .section-title { margin:0 0 12px; font-size:1.15rem; color:var(--primary); font-weight:800; }
+    main { max-width:1040px; margin:0 auto; padding:18px 14px 44px; display:grid; gap:14px; }
+    .block { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; }
+    .section-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+    .section-title { margin:0; font-size:1.12rem; color:var(--primary); font-weight:800; }
+    .mini-actions { display:flex; gap:6px; }
+    .mini-btn { border:1px solid var(--border); background:var(--bg); color:var(--primary); border-radius:999px; padding:5px 11px; font-size:.8rem; font-weight:700; cursor:pointer; }
 
-    .cats-bar { display:flex; flex-wrap:wrap; gap:8px; }
-    .cat-btn { border:1px solid var(--border); background:var(--bg); color:var(--primary); padding:8px 13px; border-radius:999px; font-weight:700; font-size:.88rem; cursor:pointer; transition:background .15s,color .15s; }
-    .cat-btn.active { background:var(--primary); color:var(--surface); border-color:var(--primary); }
+    /* 2. الأقسام (قوائم منسدلة / أكورديون) */
+    .accordion-list { display:grid; gap:8px; }
+    details.cat-acc { border:1px solid var(--border); border-radius:12px; background:var(--bg); overflow:hidden; }
+    details.cat-acc[open] { background:var(--surface); border-color:var(--primary-2); }
+    summary.cat-summary {
+      list-style:none;
+      cursor:pointer;
+      padding:12px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      color:var(--primary);
+      user-select:none;
+    }
+    summary.cat-summary::-webkit-details-marker { display:none; }
+    .cat-left { display:flex; align-items:center; gap:8px; }
+    .cat-count { background:var(--surface-2); color:var(--primary); border-radius:999px; padding:2px 9px; font-size:.78rem; font-weight:700; }
+    .cat-arrow { font-size:.85rem; color:var(--muted); transition:transform .2s ease; }
+    details.cat-acc[open] .cat-arrow { transform:rotate(180deg); }
 
-    .products-toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center; }
-    .filter-select, .search-input { padding:10px 13px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.92rem; }
-    .search-input { flex:1; min-width:170px; }
-
-    .products-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    @media (min-width:720px) { .products-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    .prod-card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; gap:4px; }
+    .cat-body { padding:0 12px 12px; }
+    .products-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    @media (min-width:760px) { .products-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .prod-card { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 11px; display:flex; flex-direction:column; gap:4px; }
     .prod-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
-    .prod-cat { font-size:.74rem; font-weight:700; color:var(--accent); }
-    .prod-status { font-size:.72rem; background:var(--surface-2); padding:1px 7px; border-radius:999px; color:var(--primary); font-weight:700; }
-    .prod-name { margin:0; font-size:.96rem; color:var(--primary); font-weight:800; line-height:1.25; }
-    .prod-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px; font-size:.8rem; color:var(--muted); margin-top:2px; }
+    .prod-cat { font-size:.72rem; font-weight:700; color:var(--accent); }
+    .prod-status { font-size:.7rem; background:var(--surface-2); padding:1px 7px; border-radius:999px; color:var(--primary); font-weight:700; }
+    .prod-name { margin:0; font-size:.94rem; color:var(--primary); font-weight:800; line-height:1.25; }
+    .prod-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px; font-size:.79rem; color:var(--muted); }
     .prod-price { font-weight:700; color:var(--primary-2); }
 
-    .info-box { background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:16px; display:grid; gap:8px; }
+    /* 3. البحث */
+    .search-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .search-input, .filter-select { padding:10px 13px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.92rem; }
+    .search-input { flex:1; min-width:190px; }
+    .clear-btn { border:1px solid var(--border); background:var(--surface-2); color:var(--primary); border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer; }
+    .search-status { margin:8px 0 0; font-size:.86rem; color:var(--muted); }
+
+    /* 4. ساعات العمل والملاحظات */
+    .info-box { background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:15px; display:grid; gap:8px; }
     .info-row { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:baseline; }
-    .info-label { font-weight:800; color:var(--primary); font-size:.95rem; }
+    .info-label { font-weight:800; color:var(--primary); font-size:.94rem; }
     .info-text { color:var(--text); font-size:.92rem; }
 
-    .store-contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; }
+    /* 5. الروابط */
+    .store-contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; }
     @media (min-width:640px) { .store-contact { grid-template-columns:repeat(4,minmax(0,1fr)); } }
     .store-contact a { text-align:center; text-decoration:none; padding:11px 12px; border-radius:12px; font-weight:700; font-size:.92rem; background:var(--primary); color:var(--surface); }
     .store-contact a.secondary { background:var(--accent); }
     .store-contact a.social { background:#27382e; }
 
-    footer { text-align:center; padding:16px 14px 28px; color:var(--muted); font-size:.88rem; }
+    footer { text-align:center; padding:8px 14px 28px; color:var(--muted); font-size:.88rem; }
   </style>
 </head>
 <body>
@@ -68,7 +106,7 @@
     <p id="splashTitle" class="splash-title">البَركةُ للعِطَارةِ والأعشَابِ</p>
   </div>
 
-  <!-- 1. الواجهة -->
+  <!-- 1. واجهة المتجر -->
   <header>
     <img src="https://i.ibb.co/x8Cf7jm3/logo.png" alt="Al-Baraka Logo" class="brand-logo" onerror="this.style.display='none'" />
     <div class="lang-wrap">
@@ -92,27 +130,34 @@
   </header>
 
   <main>
-    <!-- 2. الأقسام -->
+    <!-- 2. الأقسام (كل قسم قائمة منسدلة) -->
     <section class="block" aria-label="أقسام المتجر">
-      <h2 id="catHeading" class="section-title">أقسام المتجر</h2>
-      <nav id="catsBar" class="cats-bar" aria-label="أقسام المتجر"></nav>
+      <div class="section-head">
+        <h2 id="catHeading" class="section-title">أقسام المتجر</h2>
+        <div class="mini-actions">
+          <button type="button" id="expandAllBtn" class="mini-btn">فتح الكل</button>
+          <button type="button" id="collapseAllBtn" class="mini-btn">طي الكل</button>
+        </div>
+      </div>
+      <div id="categoriesAccordion" class="accordion-list" aria-live="polite">
+        <p style="color:var(--muted); margin:0;">جاري تحميل الأقسام والمنتجات...</p>
+      </div>
     </section>
 
-    <!-- 3. البحث والمنتجات -->
-    <section class="block" aria-label="البحث والمنتجات">
-      <h2 id="productsHeading" class="section-title">البحث والمنتجات المتوفرة</h2>
-      <div class="products-toolbar">
+    <!-- 3. البحث -->
+    <section class="block" aria-label="البحث في المنتجات">
+      <h2 id="searchHeading" class="section-title">البحث</h2>
+      <div class="search-row">
         <input id="searchInput" class="search-input" type="search" placeholder="ابحث عن منتج..." />
         <select id="catFilter" class="filter-select" aria-label="تصفية حسب القسم">
           <option value="">كل الأقسام</option>
         </select>
+        <button type="button" id="clearSearchBtn" class="clear-btn">مسح</button>
       </div>
-      <div id="productsList" class="products-grid" aria-live="polite">
-        <p style="color:var(--muted);">جاري تحميل المنتجات...</p>
-      </div>
+      <p id="searchStatus" class="search-status"></p>
     </section>
 
-    <!-- 4. ساعات العمل و 5. الملاحظات -->
+    <!-- 4. ساعات العمل والملاحظات -->
     <section class="info-box" aria-label="ساعات العمل والملاحظات">
       <div class="info-row">
         <span id="hoursLabel" class="info-label">ساعات العمل والرد على الزبائن:</span>
@@ -124,7 +169,7 @@
       </div>
     </section>
 
-    <!-- 6. الروابط -->
+    <!-- 5. الروابط -->
     <section class="store-contact" aria-label="روابط التواصل">
       <a id="waLink" class="secondary" href="https://wa.me/963981404139" target="_blank" rel="noopener noreferrer">واتساب</a>
       <a id="mapLink" href="https://share.google/2q7lLpGPKo3DnPUVw" target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
@@ -139,165 +184,28 @@
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQupB-uZvxui9EEujNqrErYvNTie325CNQ8rZKqBWpw-e6Fj7DHxugnc9q4Lh4Bggh-lulOTp6H6F7Z/pub?output=csv";
 
     const I18N = {
-      ar: { dir:"rtl", title:"البَركةُ للعِطَارةِ والأعشَابِ", tagline:"الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ", address:"الرقة — دوار الدلة، شارع القطار، بناية العطيش", catHeading:"أقسام المتجر", productsHeading:"البحث والمنتجات المتوفرة", searchPlaceholder:"ابحث عن منتج...", allCats:"كل الأقسام", askPrice:"حسب السوق / واتساب", hoursLabel:"ساعات العمل والرد على الزبائن:", hoursText:"من 07:00 صباحاً إلى 07:00 مساءً (عدا يوم الجمعة)", priceLabel:"ملاحظة الأسعار:", priceText:"الأسعار متغيرة وغير ثابتة حسب السوق والوزن؛ يُرجى الاستفسار عبر واتساب.", wa:"واتساب", map:"موقعنا على الخريطة", fb:"فيسبوك", ig:"إنستغرام", footer:"البَركةُ للعِطَارةِ والأعشَابِ — الرقة" },
-      en: { dir:"ltr", title:"Al-Baraka Herbs & Spices", tagline:"Blessings that fill your home", address:"Raqqa — Dallah Roundabout, Train St, Al-Atish Bldg", catHeading:"Store Categories", productsHeading:"Search & Available Products", searchPlaceholder:"Search product...", allCats:"All categories", askPrice:"Ask on WhatsApp", hoursLabel:"Hours & Customer Support:", hoursText:"07:00 AM – 07:00 PM (Except Friday)", priceLabel:"Pricing Note:", priceText:"Prices vary and are not fixed depending on market and weight; ask on WhatsApp.", wa:"WhatsApp", map:"Location on Map", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka Herbs & Spices — Raqqa" },
-      kmr: { dir:"ltr", title:"Al-Baraka — Şînahî û Bîber", tagline:"Bereketa ku mala te tijî dike", address:"Reqa — Çerxerêya Dellê, Kolana Qîtarê", catHeading:"Beşên Dikanê", productsHeading:"Lêgerîn û Berhemên Berdest", searchPlaceholder:"Lêgerîn...", allCats:"Hemû beş", askPrice:"Li ser WhatsApp bipirsin", hoursLabel:"Demên Xebatê û Bersivê:", hoursText:"07:00 – 19:00 (Ji bilî roja Înê)", priceLabel:"Nîşeya Bihayan:", priceText:"Biha ne sabît in û li gorî bazarê diguherin; li ser WhatsApp bipirsin.", wa:"WhatsApp", map:"Nexşe", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Reqa" },
-      ckb: { dir:"rtl", title:"ئەلبەرەکە — گیا و بەهارات", tagline:"بەرەکەتێک کە ماڵەکەت پڕ دەکات", address:"ڕەققە — چوارڕێیانی دەللە، شەقامی شەمەندەفەر", catHeading:"بەشەکانی فرۆشگا", productsHeading:"گەڕان و بەرهەمە بەردەستەکان", searchPlaceholder:"گەڕان...", allCats:"هەموو بەشەکان", askPrice:"لە واتساپ بپرسن", hoursLabel:"کاتەکانی کارکردن و وەڵامدانەوە:", hoursText:"07:00 بەیانی – 07:00 ئێوارە (جگە لە ڕۆژی هەینی)", priceLabel:"تێبینی نرخ:", priceText:"نرخەکان جێگیر نین و بەپێی بازاڕ دەگۆڕێن؛ لە واتساپ بپرسن.", wa:"WhatsApp", map:"نەخشە", fb:"Facebook", ig:"Instagram", footer:"ئەلبەرەکە — ڕەققە" },
-      tr: { dir:"ltr", title:"Al-Baraka Aktar ve Baharat", tagline:"Evinizi dolduran bereket", address:"Rakka — Dallah Kavşağı, Tren Cad.", catHeading:"Mağaza Bölümleri", productsHeading:"Arama ve Mevcut Ürünler", searchPlaceholder:"Ürün ara...", allCats:"Tüm bölümler", askPrice:"WhatsApp'tan sorunuz", hoursLabel:"Çalışma ve Destek Saatleri:", hoursText:"07:00 – 19:00 (Cuma hariç)", priceLabel:"Fiyat Notu:", priceText:"Fiyatlar sabit değildir ve piyasa/ağırlığa göre değişir; WhatsApp'tan sorunuz.", wa:"WhatsApp", map:"Harita", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Rakka" },
-      fa: { dir:"rtl", title:"البرکه — عطاری و گیاهان دارویی", tagline:"برکتی که خانه‌تان را پر می‌کند", address:"رقه — میدان دله، خیابان قطار", catHeading:"بخش‌های فروشگاه", productsHeading:"جستجو و محصولات موجود", searchPlaceholder:"جستجو...", allCats:"همه بخش‌ها", askPrice:"در واتساپ بپرسید", hoursLabel:"ساعات کاری و پاسخ‌گویی:", hoursText:"۰۷:۰۰ صبح تا ۱۹:۰۰ عصر (به‌جز روز جمعه)", priceLabel:"توضیح قیمت:", priceText:"قیمت‌ها ثابت نیست و بر اساس بازار و وزن تغییر می‌کند؛ در واتساپ بپرسید.", wa:"واتساپ", map:"نقشه", fb:"فیسبوک", ig:"اینستاگرام", footer:"البرکه — رقه" },
-      fr: { dir:"ltr", title:"Al-Baraka Herbes & Épices", tagline:"Une bénédiction qui remplit votre maison", address:"Raqqa — Rond-point Dallah", catHeading:"Catégories", productsHeading:"Recherche et produits disponibles", searchPlaceholder:"Rechercher...", allCats:"Toutes les catégories", askPrice:"Sur WhatsApp", hoursLabel:"Horaires et support :", hoursText:"07h00 – 19h00 (Sauf le vendredi)", priceLabel:"Prix :", priceText:"Prix variables selon le marché et le poids ; demandez sur WhatsApp.", wa:"WhatsApp", map:"Carte", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa" },
-      es: { dir:"ltr", title:"Al-Baraka Hierbas y Especias", tagline:"Bendición que llena tu hogar", address:"Raqqa — Rotonda Dallah", catHeading:"Categorías", productsHeading:"Buscar y productos disponibles", searchPlaceholder:"Buscar...", allCats:"Todas las categorías", askPrice:"Por WhatsApp", hoursLabel:"Horario y atención:", hoursText:"07:00 – 19:00 (Excepto viernes)", priceLabel:"Precios:", priceText:"Precios variables y no fijos según mercado y peso; consulta por WhatsApp.", wa:"WhatsApp", map:"Mapa", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa" },
-      hy: { dir:"ltr", title:"Ալ-Բարաքա — Խոտաբույսեր և համեմունքներ", tagline:"Օրհնություն, որը լցնում է ձեր տունը", address:"Ռաքքա — Դալլահի հրապարակ, Գնացքի փողոց, Ալ-Աթիշ շենք", catHeading:"Խանութի բաժիններ", productsHeading:"Որոնում և հասանելի ապրանքներ", searchPlaceholder:"Որոնել...", allCats:"Բոլոր բաժինները", askPrice:"Հարցրեք WhatsApp-ով", hoursLabel:"Աշխատանքային և աջակցության ժամեր.", hoursText:"07:00 – 19:00 (բացի ուրբաթ օրվանից)", priceLabel:"Գների նշում.", priceText:"Գները փոփոխական են և ֆիքսված չեն՝ կախված շուկայից և քաշից; հարցրեք WhatsApp-ով:", wa:"WhatsApp", map:"Տեղը քարտեզի վրա", fb:"Facebook", ig:"Instagram", footer:"Ալ-Բարաքա — Ռաքքա" },
-      syc: { dir:"rtl", title:"ܐܠܒܪܟܐ — ܥܣܒܐ ܘܒܣܡܢܐ", tagline:"ܒܘܪܟܬܐ ܕܡܠܝܐ ܠܒܝܬܟ", address:"ܪܩܐ — ܕܘܪܬܐ ܕܕܠܐ، ܫܘܩܐ ܕܩܛܪܐ، ܒܢܝܢܐ ܕܥܛܝܫ", catHeading:"ܦܣܘܩܐ ܕܚܢܘܬܐ", productsHeading:"ܒܨܝܐ ܘܡܐܢܐ ܕܐܝܬ", searchPlaceholder:"ܒܨܝ...", allCats:"ܟܠܗܘܢ ܦܣܘܩܐ", askPrice:"ܒـ WhatsApp", hoursLabel:"ܫܥܬܐ ܕܦܘܠܚܢܐ ܘܦܘܢܝܐ:", hoursText:"07:00 – 19:00 (ܣܛܪ ܡܢ ܝܘܡܐ ܕܥܪܘܒܬܐ)", priceLabel:"ܢܛܝܪܘܬܐ ܕܛܝܡܐ:", priceText:"ܛܝܡܐ ܡܫܬܚܠܦܝܢ ܐܝܟ ܫܘܩܐ ܘܡܬܩܠܐ؛ ܫܐܠ ܒـ WhatsApp.", wa:"WhatsApp", map:"ܡܦܐ", fb:"Facebook", ig:"Instagram", footer:"ܐܠܒܪܟܐ — ܪܩܐ" },
-      zgh: { dir:"ltr", title:"ⵍⴱⴰⵔⴰⴽⴰ — ⵉⵖⴰⵡⴰⵙⵏ ⴷ ⵜⵉⵣⵉⵣⵡⵉⵏ", tagline:"ⵜⴰⴱⵔⴰⴽⵜ ⵉⵜⵜⴰⵏⵏⴰⵢⵏ ⵜⴰⴷⴷⴰⵔⵜ ⵏⵏⴽ", address:"ⴰⵔ-ⵔⴰⵇⵇⴰ — ⴰⵙⴰⵔⵓ ⵏ ⴷⴰⵍⵍⴰ, ⴰⴱⵔⵉⴷ ⵏ ⵜⵎⴰⵛⵉⵏⵜ, ⴰⵙⵉⵔⴰ ⵏ ⵍ-ⴰⵜⵉⵛ", catHeading:"ⵉⴳⵔⴰⵏ ⵏ ⵜⵃⴰⵏⵓⵜ", productsHeading:"ⴰⵔⵣⵣⵓ ⴷ ⵉⴼⴰⵔⵉⵙⵏ ⵉⵍⵍⴰⵏ", searchPlaceholder:"ⵔⵣⵓ...", allCats:"ⵉⴳⵔⴰⵏ ⴰⴽⴽ", askPrice:"ⵙⵇⵙⴰ ⵖⴼ WhatsApp", hoursLabel:"ⵜⵉⵙⵔⴰⴳⵉⵏ ⵏ ⵜⵡⵓⵔⵉ ⴷ ⵓⵔⴰⵔ:", hoursText:"07:00 – 19:00 (ⴱⵍⴰ ⴰⵙⵙ ⵏ ⵓⵙⵉⵎⵡⴰⵙ)", priceLabel:"ⴰⵙⵖⵍ ⵏ ⵡⴰⵜⵉⴳⵏ:", priceText:"ⴰⵜⵉⴳⵏ ⴰⵔ ⵜⵜⴱⴷⴷⴰⵍⵏ ⵙ ⵓⴳⴰⴷⴰⵣ ⴷ ⵜⴰⵣⴰⵢⵜ؛ ⵙⵇⵙⴰ ⵖⴼ WhatsApp.", wa:"WhatsApp", map:"ⴰⴷⵖⴰⵔ ⵖⴼ ⵜⴽⴰⵕⴹⴰ", fb:"Facebook", ig:"Instagram", footer:"ⵍⴱⴰⵔⴰⴽⴰ — ⴰⵔ-ⵔⴰⵇⵇⴰ" }
+      ar: { dir:"rtl", title:"البَركةُ للعِطَارةِ والأعشَابِ", tagline:"الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ", address:"الرقة — دوار الدلة، شارع القطار، بناية العطيش", catHeading:"أقسام المتجر", searchHeading:"البحث", expandAll:"فتح الكل", collapseAll:"طي الكل", clearBtn:"مسح", searchPlaceholder:"ابحث عن منتج...", allCats:"كل الأقسام", askPrice:"حسب السوق / واتساب", hoursLabel:"ساعات العمل والرد على الزبائن:", hoursText:"من 07:00 صباحاً إلى 07:00 مساءً (عدا يوم الجمعة)", priceLabel:"ملاحظة الأسعار:", priceText:"الأسعار متغيرة وغير ثابتة حسب السوق والوزن؛ يُرجى الاستفسار عبر واتساب.", wa:"واتساب", map:"موقعنا على الخريطة", fb:"فيسبوك", ig:"إنستغرام", footer:"البَركةُ للعِطَارةِ والأعشَابِ — الرقة", noResults:"لا توجد منتجات مطابقة.", itemsLabel:"صنف", resultsCount:(n,c)=>`النتائج: ${n} صنف في ${c} قسم` },
+      en: { dir:"ltr", title:"Al-Baraka Herbs & Spices", tagline:"Blessings that fill your home", address:"Raqqa — Dallah Roundabout, Train St, Al-Atish Bldg", catHeading:"Store Categories", searchHeading:"Search", expandAll:"Expand all", collapseAll:"Collapse all", clearBtn:"Clear", searchPlaceholder:"Search product...", allCats:"All categories", askPrice:"Ask on WhatsApp", hoursLabel:"Hours & Customer Support:", hoursText:"07:00 AM – 07:00 PM (Except Friday)", priceLabel:"Pricing Note:", priceText:"Prices vary and are not fixed depending on market and weight; ask on WhatsApp.", wa:"WhatsApp", map:"Location on Map", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka Herbs & Spices — Raqqa", noResults:"No matching products.", itemsLabel:"items", resultsCount:(n,c)=>`Results: ${n} items in ${c} categories` },
+      kmr: { dir:"ltr", title:"Al-Baraka — Şînahî û Bîber", tagline:"Bereketa ku mala te tijî dike", address:"Reqa — Çerxerêya Dellê, Kolana Qîtarê", catHeading:"Beşên Dikanê", searchHeading:"Lêgerîn", expandAll:"Hemû vekin", collapseAll:"Hemû bigirin", clearBtn:"Paqij bike", searchPlaceholder:"Lêgerîn...", allCats:"Hemû beş", askPrice:"Li ser WhatsApp bipirsin", hoursLabel:"Demên Xebatê û Bersivê:", hoursText:"07:00 – 19:00 (Ji bilî roja Înê)", priceLabel:"Nîşeya Bihayan:", priceText:"Biha ne sabît in û li gorî bazarê diguherin; li ser WhatsApp bipirsin.", wa:"WhatsApp", map:"Nexşe", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Reqa", noResults:"Berhem nehatin dîtin.", itemsLabel:"berhem", resultsCount:(n,c)=>`Encam: ${n} berhem di ${c} beşan de` },
+      ckb: { dir:"rtl", title:"ئەلبەرەکە — گیا و بەهارات", tagline:"بەرەکەتێک کە ماڵەکەت پڕ دەکات", address:"ڕەققە — چوارڕێیانی دەللە، شەقامی شەمەندەفەر", catHeading:"بەشەکانی فرۆشگا", searchHeading:"گەڕان", expandAll:"کردنەوەی هەمووی", collapseAll:"داخستنی هەمووی", clearBtn:"سڕینەوە", searchPlaceholder:"گەڕان...", allCats:"هەموو بەشەکان", askPrice:"لە واتساپ بپرسن", hoursLabel:"کاتەکانی کارکردن و وەڵامدانەوە:", hoursText:"07:00 بەیانی – 07:00 ئێوارە (جگە لە ڕۆژی هەینی)", priceLabel:"تێبینی نرخ:", priceText:"نرخەکان جێگیر نین و بەپێی بازاڕ دەگۆڕێن؛ لە واتساپ بپرسن.", wa:"WhatsApp", map:"نەخشە", fb:"Facebook", ig:"Instagram", footer:"ئەلبەرەکە — ڕەققە", noResults:"هیچ بەرهەمێک نەدۆزرایەوە.", itemsLabel:"بابەت", resultsCount:(n,c)=>`ئەنجام: ${n} بابەت لە ${c} بەشدا` },
+      tr: { dir:"ltr", title:"Al-Baraka Aktar ve Baharat", tagline:"Evinizi dolduran bereket", address:"Rakka — Dallah Kavşağı, Tren Cad.", catHeading:"Mağaza Bölümleri", searchHeading:"Arama", expandAll:"Tümünü aç", collapseAll:"Tümünü kapat", clearBtn:"Temizle", searchPlaceholder:"Ürün ara...", allCats:"Tüm bölümler", askPrice:"WhatsApp'tan sorunuz", hoursLabel:"Çalışma ve Destek Saatleri:", hoursText:"07:00 – 19:00 (Cuma hariç)", priceLabel:"Fiyat Notu:", priceText:"Fiyatlar sabit değildir ve piyasa/ağırlığa göre değişir; WhatsApp'tan sorunuz.", wa:"WhatsApp", map:"Harita", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Rakka", noResults:"Ürün bulunamadı.", itemsLabel:"ürün", resultsCount:(n,c)=>`Sonuç: ${c} bölümde ${n} ürün` },
+      fa: { dir:"rtl", title:"البرکه — عطاری و گیاهان دارویی", tagline:"برکتی که خانه‌تان را پر می‌کند", address:"رقه — میدان دله، خیابان قطار", catHeading:"بخش‌های فروشگاه", searchHeading:"جستجو", expandAll:"باز کردن همه", collapseAll:"بستن همه", clearBtn:"پاک کردن", searchPlaceholder:"جستجو...", allCats:"همه بخش‌ها", askPrice:"در واتساپ بپرسید", hoursLabel:"ساعات کاری و پاسخ‌گویی:", hoursText:"۰۷:۰۰ صبح تا ۱۹:۰۰ عصر (به‌جز روز جمعه)", priceLabel:"توضیح قیمت:", priceText:"قیمت‌ها ثابت نیست و بر اساس بازار و وزن تغییر می‌کند؛ در واتساپ بپرسید.", wa:"واتساپ", map:"نقشه", fb:"فیسبوک", ig:"اینستاگرام", footer:"البرکه — رقه", noResults:"محصولی یافت نشد.", itemsLabel:"مورد", resultsCount:(n,c)=>`نتیجه: ${n} مورد در ${c} بخش` },
+      fr: { dir:"ltr", title:"Al-Baraka Herbes & Épices", tagline:"Une bénédiction qui remplit votre maison", address:"Raqqa — Rond-point Dallah", catHeading:"Catégories", searchHeading:"Recherche", expandAll:"Tout ouvrir", collapseAll:"Tout fermer", clearBtn:"Effacer", searchPlaceholder:"Rechercher...", allCats:"Toutes les catégories", askPrice:"Sur WhatsApp", hoursLabel:"Horaires et support :", hoursText:"07h00 – 19h00 (Sauf le vendredi)", priceLabel:"Prix :", priceText:"Prix variables selon le marché et le poids ; demandez sur WhatsApp.", wa:"WhatsApp", map:"Carte", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa", noResults:"Aucun produit.", itemsLabel:"articles", resultsCount:(n,c)=>`Résultats : ${n} articles dans ${c} catégories` },
+      es: { dir:"ltr", title:"Al-Baraka Hierbas y Especias", tagline:"Bendición que llena tu hogar", address:"Raqqa — Rotonda Dallah", catHeading:"Categorías", searchHeading:"Buscar", expandAll:"Abrir todo", collapseAll:"Cerrar todo", clearBtn:"Limpiar", searchPlaceholder:"Buscar...", allCats:"Todas las categorías", askPrice:"Por WhatsApp", hoursLabel:"Horario y atención:", hoursText:"07:00 – 19:00 (Excepto viernes)", priceLabel:"Precios:", priceText:"Precios variables y no fijos según mercado y peso; consulta por WhatsApp.", wa:"WhatsApp", map:"Mapa", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa", noResults:"Sin resultados.", itemsLabel:"artículos", resultsCount:(n,c)=>`Resultados: ${n} en ${c} categorías` },
+      hy: { dir:"ltr", title:"Ալ-Բարաքա — Խոտաբույսեր և համեմունքներ", tagline:"Օրհնություն, որը լցնում է ձեր տունը", address:"Ռաքքա — Դալլահի հրապարակ, Գնացքի փողոց, Ալ-Աթիշ շենք", catHeading:"Խանութի բաժիններ", searchHeading:"Որոնում", expandAll:"Բացել բոլորը", collapseAll:"Փակել բոլորը", clearBtn:"Մաքրել", searchPlaceholder:"Որոնել...", allCats:"Բոլոր բաժինները", askPrice:"Հարցրեք WhatsApp-ով", hoursLabel:"Աշխատանքային և աջակցության ժամեր.", hoursText:"07:00 – 19:00 (բացի ուրբաթ օրվանից)", priceLabel:"Գների նշում.", priceText:"Գները փոփոխական են և ֆիքսված չեն՝ կախված շուկայից և քաշից; հարցրեք WhatsApp-ով:", wa:"WhatsApp", map:"Տեղը քարտեզի վրա", fb:"Facebook", ig:"Instagram", footer:"Ալ-Բարաքա — Ռաքքա", noResults:"Ապրանքներ չեն գտնվել։", itemsLabel:"ապրանք", resultsCount:(n,c)=>`Արդյունք՝ ${n} ապրանք ${c} բաժնում` },
+      syc: { dir:"rtl", title:"ܐܠܒܪܟܐ — ܥܣܒܐ ܘܒܣܡܢܐ", tagline:"ܒܘܪܟܬܐ ܕܡܠܝܐ ܠܒܝܬܟ", address:"ܪܩܐ — ܕܘܪܬܐ ܕܕܠܐ، ܫܘܩܐ ܕܩܛܪܐ، ܒܢܝܢܐ ܕܥܛܝܫ", catHeading:"ܦܣܘܩܐ ܕܚܢܘܬܐ", searchHeading:"ܒܨܝܐ", expandAll:"ܦܬܚ ܟܠ", collapseAll:"ܣܟܘܪ ܟܠ", clearBtn:"ܢܩܝ", searchPlaceholder:"ܒܨܝ...", allCats:"ܟܠܗܘܢ ܦܣܘܩܐ", askPrice:"ܒـ WhatsApp", hoursLabel:"ܫܥܬܐ ܕܦܘܠܚܢܐ ܘܦܘܢܝܐ:", hoursText:"07:00 – 19:00 (ܣܛܪ ܡܢ ܝܘܡܐ ܕܥܪܘܒܬܐ)", priceLabel:"ܢܛܝܪܘܬܐ ܕܛܝܡܐ:", priceText:"ܛܝܡܐ ܡܫܬܚܠܦܝܢ ܐܝܟ ܫܘܩܐ ܘܡܬܩܠܐ؛ ܫܐܠ ܒـ WhatsApp.", wa:"WhatsApp", map:"ܡܦܐ", fb:"Facebook", ig:"Instagram", footer:"ܐܠܒܪܟܐ — ܪܩܐ", noResults:"ܠܝܬ ܡܐܢܐ.", itemsLabel:"ܡܐܢܐ", resultsCount:(n,c)=>`ܦܠܛܐ: ${n} ܒـ ${c} ܦܣܘܩܐ` },
+      zgh: { dir:"ltr", title:"ⵍⴱⴰⵔⴰⴽⴰ — ⵉⵖⴰⵡⴰⵙⵏ ⴷ ⵜⵉⵣⵉⵣⵡⵉⵏ", tagline:"ⵜⴰⴱⵔⴰⴽⵜ ⵉⵜⵜⴰⵏⵏⴰⵢⵏ ⵜⴰⴷⴷⴰⵔⵜ ⵏⵏⴽ", address:"ⴰⵔ-ⵔⴰⵇⵇⴰ — ⴰⵙⴰⵔⵓ ⵏ ⴷⴰⵍⵍⴰ, ⴰⴱⵔⵉⴷ ⵏ ⵜⵎⴰⵛⵉⵏⵜ, ⴰⵙⵉⵔⴰ ⵏ ⵍ-ⴰⵜⵉⵛ", catHeading:"ⵉⴳⵔⴰⵏ ⵏ ⵜⵃⴰⵏⵓⵜ", searchHeading:"ⴰⵔⵣⵣⵓ", expandAll:"ⵔⵣⵎ ⴰⴽⴽ", collapseAll:"ⵇⵇⵏ ⴰⴽⴽ", clearBtn:"ⵙⴼⴹ", searchPlaceholder:"ⵔⵣⵓ...", allCats:"ⵉⴳⵔⴰⵏ ⴰⴽⴽ", askPrice:"ⵙⵇⵙⴰ ⵖⴼ WhatsApp", hoursLabel:"ⵜⵉⵙⵔⴰⴳⵉⵏ ⵏ ⵜⵡⵓⵔⵉ ⴷ ⵓⵔⴰⵔ:", hoursText:"07:00 – 19:00 (ⴱⵍⴰ ⴰⵙⵙ ⵏ ⵓⵙⵉⵎⵡⴰⵙ)", priceLabel:"ⴰⵙⵖⵍ ⵏ ⵡⴰⵜⵉⴳⵏ:", priceText:"ⴰⵜⵉⴳⵏ ⴰⵔ ⵜⵜⴱⴷⴷⴰⵍⵏ ⵙ ⵓⴳⴰⴷⴰⵣ ⴷ ⵜⴰⵣⴰⵢⵜ؛ ⵙⵇⵙⴰ ⵖⴼ WhatsApp.", wa:"WhatsApp", map:"ⴰⴷⵖⴰⵔ ⵖⴼ ⵜⴽⴰⵕⴹⴰ", fb:"Facebook", ig:"Instagram", footer:"ⵍⴱⴰⵔⴰⴽⴰ — ⴰⵔ-ⵔⴰⵇⵇⴰ", noResults:"ⵓⵍⴰ ⵢⴰⵏ ⵓⴼⴰⵔⵉⵙ.", itemsLabel:"ⵉⴼⴰⵔⵉⵙⵏ", resultsCount:(n,c)=>`ⵜⵉⵢⴰⴼⵓⵜⵉⵏ: ${n} ⴷⴳ ${c} ⵏ ⵉⴳⵔⴰⵏ` }
     };
 
     const langSelect = document.getElementById("langSelect");
     let currentLang = "ar";
     let allProducts = [];
     let categories = [];
+    let openState = new Map();
 
-    function normCat(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+    function normText(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
 
     function parseCSV(text) {
       const rows = [];
       let row = [], cell = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (ch === '"') {
-          if (inQuotes && next === '"') { cell += '"'; i++; } else { inQuotes = !inQuotes; }
-        } else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
-        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-          if (ch === '\r' && next === '\n') i++;
-          row.push(cell.trim()); cell = "";
-          if (row.some(c => c !== "")) rows.push(row);
-          row = [];
-        } else { cell += ch; }
-      }
-      if (cell !== "" || row.length) {
-        row.push(cell.trim());
-        if (row.some(c => c !== "")) rows.push(row);
-      }
-      return rows;
-    }
-
-    function selectCategory(cat, scroll = false) {
-      const clean = normCat(cat);
-      document.getElementById("catFilter").value = clean;
-      document.querySelectorAll(".cat-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === clean));
-      renderProducts();
-      if (scroll) document.getElementById("productsHeading")?.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function renderCategoryControls() {
-      const t = I18N[currentLang] || I18N.ar;
-      const active = normCat(document.getElementById("catFilter").value);
-      const bar = document.getElementById("catsBar");
-      const sel = document.getElementById("catFilter");
-
-      bar.innerHTML =
-        `<button type="button" class="cat-btn ${active === "" ? "active" : ""}" data-cat="">${t.allCats}</button>` +
-        categories.map(c => `<button type="button" class="cat-btn ${active === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
-      bar.querySelectorAll(".cat-btn").forEach(btn => btn.addEventListener("click", () => selectCategory(btn.dataset.cat, true)));
-
-      sel.innerHTML =
-        `<option value="">${t.allCats}</option>` +
-        categories.map(c => `<option value="${c}">${c}</option>`).join("");
-      sel.value = active;
-    }
-
-    function renderProducts() {
-      const list = document.getElementById("productsList");
-      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const cat = normCat(document.getElementById("catFilter").value);
-      const t = I18N[currentLang] || I18N.ar;
-
-      const filtered = allProducts.filter(p =>
-        (!cat || p.category === cat) &&
-        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
-      );
-
-      if (!filtered.length) {
-        list.innerHTML = `<p style="color:var(--muted);">لا توجد منتجات مطابقة حالياً.</p>`;
-        return;
-      }
-
-      list.innerHTML = filtered.map(p => {
-        const priceNum = parseFloat(String(p.price).replace(/[^\d.]/g, ""));
-        const priceDisplay = (!priceNum || priceNum === 0) ? t.askPrice : p.price;
-        return `
-          <article class="prod-card">
-            <div class="prod-top">
-              <span class="prod-cat">${p.category || ""}</span>
-              ${p.status ? `<span class="prod-status">${p.status}</span>` : ""}
-            </div>
-            <h3 class="prod-name">${p.name}</h3>
-            <div class="prod-meta">
-              <span class="prod-price">${priceDisplay}</span>
-              ${p.weight ? `<span>${p.weight}</span>` : ""}
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    async function loadProducts() {
-      try {
-        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
-        const rows = parseCSV(await res.text());
-        if (rows.length <= 1) { document.getElementById("productsList").innerHTML = ""; return; }
-        allProducts = rows.slice(1).map(r => ({
-          name: normCat(r[0]), category: normCat(r[1]), price: normCat(r[2]), weight: normCat(r[3]), status: normCat(r[4])
-        })).filter(p => p.name);
-        categories = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
-        renderCategoryControls();
-        renderProducts();
-      } catch (_) {
-        document.getElementById("productsList").innerHTML = `<p style="color:var(--muted);">تعذّر تحميل المنتجات حالياً، يُرجى الاستفسار عبر واتساب.</p>`;
-      }
-    }
-
-    function applyLang(code) {
-      currentLang = code;
-      const t = I18N[code] || I18N.ar;
-      document.documentElement.lang = code;
-      document.documentElement.dir = t.dir;
-      langSelect.value = code;
-      const mapId = {
-        title:"storeTitle", tagline:"storeTagline", address:"storeAddress",
-        hoursLabel:"hoursLabel", hoursText:"hoursText", priceLabel:"priceLabel", priceText:"priceText",
-        wa:"waLink", map:"mapLink", fb:"fbLink", ig:"igLink", footer:"footerText",
-        productsHeading:"productsHeading", catHeading:"catHeading"
-      };
-      for (const k of ["title","tagline","address","catHeading","productsHeading","hoursLabel","hoursText","priceLabel","priceText","wa","map","fb","ig","footer"]) {
-        const el = document.getElementById(mapId[k] || k);
-        if (el) el.textContent = t[k];
-      }
-      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-      document.getElementById("splashTitle").textContent = t.title;
-      document.title = t.title;
-      renderCategoryControls();
-      if (allProducts.length) renderProducts();
-      try { localStorage.setItem("alBarakaLang", code); } catch (_) {}
-    }
-
-    let saved = "ar";
-    try { saved = localStorage.getItem("alBarakaLang") || "ar"; } catch (_) {}
-    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
-    document.getElementById("catFilter").addEventListener("change", (e) => selectCategory(e.target.value, false));
-    applyLang(saved);
-    loadProducts();
-
-    const splash = document.getElementById("splashScreen");
-    function hideSplash() {
-      if (!splash) return;
-      splash.classList.add("hide");
-      setTimeout(() => splash.remove(), 400);
-    }
-    setTimeout(hideSplash, 700);
-    window.addEventListener("load", () => setTimeout(hideSplash, 400));
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-  </script>
-</body>
-</html>
+      for (let i = 0; i < text.
