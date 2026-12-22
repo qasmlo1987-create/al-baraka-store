@@ -4,315 +4,460 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>البَركةُ للعِطَارةِ والأعشَابِ</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#14532d" />
   <style>
     :root {
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --ink: #1f2924;
-      --muted: #5c6b63;
-      --brand: #1b5e3a;
-      --brand-2: #2c7a4f;
-      --accent: #c59b27;
-      --border: #e2ddd2;
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --primary: #14532d;
+      --primary-2: #166534;
+      --accent: #b45309;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 90px;
+      color: var(--text);
+      line-height: 1.6;
     }
+
     header {
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      color: #fff;
-      padding: 18px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+      position: relative;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #ffffff;
+      padding: 72px 20px 36px;
+      text-align: center;
     }
-    .brand-title { font-size: 1.25rem; font-weight: 800; margin: 0; }
-    .brand-sub { font-size: .85rem; opacity: .92; margin-top: 4px; }
-    .controls {
-      max-width: 1000px;
-      margin: 14px auto;
-      padding: 0 12px;
-      display: grid;
-      gap: 10px;
-    }
-    .search {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
+
+    .brand-logo {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
       border-radius: 12px;
-      font-size: 1rem;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px;
     }
-    .cats {
+
+    .lang-wrap {
+      position: absolute;
+      top: 14px;
+      inset-inline-end: 14px;
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
+      align-items: center;
+      gap: 6px;
     }
-    .cat-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
+
+    .lang-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
-      font-size: .9rem;
     }
-    .cat-btn.active {
-      background: var(--brand);
-      color: #fff;
-      border-color: var(--brand);
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
     }
-    .grid {
-      max-width: 1000px;
+
+    .tagline {
+      margin: 0 auto 14px;
+      max-width: 680px;
+      opacity: 0.95;
+      font-size: 1.05rem;
+    }
+
+    .address-line {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 12px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
+      padding: 28px 16px 48px;
     }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
-    .cat-tag {
-      font-size: .78rem;
-      color: var(--brand);
-      background: #eaf4ee;
-      padding: 3px 9px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 6px;
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      color: var(--primary-2);
     }
-    .name { font-weight: 700; font-size: 1.05rem; margin: 0 0 4px; }
-    .meta { font-size: .88rem; color: var(--muted); }
-    .price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-    }
-    .price { font-weight: 800; font-size: 1.05rem; color: var(--brand); }
-    .status-out { color: #b42318; font-size: .82rem; font-weight: 700; }
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--brand);
-      color: #fff;
-    }
-    .btn:disabled { background: #cbd5d0; cursor: not-allowed; }
-    .cart-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      z-index: 30;
-    }
-    .wa-btn {
-      background: #16a34a;
-      color: #fff;
-      border: 0;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .state { text-align: center; padding: 30px 12px; color: var(--muted); }
-    footer {
-      max-width: 1000px;
-      margin: 24px auto 0;
-      padding: 0 12px;
-      text-align: center;
-      font-size: .85rem;
+
+    .card p {
+      margin: 0;
       color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .store-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .store-contact a {
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #ffffff;
+      transition: opacity 0.2s ease;
+    }
+
+    .store-contact a.secondary {
+      background: var(--accent);
+    }
+
+    .store-contact a:hover {
+      opacity: 0.92;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 32px;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
   <header>
-    <div style="max-width:1000px;margin:0 auto;">
-      <h1 class="brand-title">البَركةُ للعِطَارةِ والأعشَابِ</h1>
-      <div class="brand-sub">الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ • الرقة — دوار الدلة، شارع القطار، بناية العطيش</div>
+    <img
+      src="logo.png"
+      alt="Al-Baraka Logo"
+      class="brand-logo"
+      onerror="this.style.display='none'"
+    />
+
+    <div class="lang-wrap">
+      <label for="langSelect" class="sr-only" style="position:absolute;left:-9999px;">Language</label>
+      <select id="langSelect" class="lang-select" aria-label="Language switcher">
+        <option value="ar">العربية</option>
+        <option value="kmr">Kurmancî</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="hy">Հայերեն</option>
+        <option value="syr">ܣܘܪܝܝܐ</option>
+        <option value="ckb">کوردی (سۆرانی)</option>
+        <option value="fa">فارسی</option>
+        <option value="tr">Türkçe</option>
+        <option value="es">Español</option>
+      </select>
     </div>
+
+    <h1 id="storeTitle">البَركةُ للعِطَارةِ والأعشَابِ</h1>
+    <p id="storeTagline" class="tagline">الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ</p>
+    <div id="storeAddress" class="address-line">الرقة — دوار الدلة، شارع القطار، بناية العطيش</div>
   </header>
 
-  <div class="controls">
-    <input id="searchInput" class="search" type="search" placeholder="ابحث عن عشبة، زيت، عسل، مكسرات..." />
-    <div id="catsBar" class="cats"></div>
-  </div>
+  <main>
+    <h2 id="catHeading" class="section-title">أقسام المتجر</h2>
+    <section class="grid" aria-label="Categories">
+      <article class="card">
+        <h3 id="cat1Title">الأعشاب والتوابل</h3>
+        <p id="cat1Desc">أعشاب طبيعية وتوابل مختارة بعناية يومياً.</p>
+      </article>
+      <article class="card">
+        <h3 id="cat2Title">الزيوت المعصورة على البارد</h3>
+        <p id="cat2Desc">زيوت سورية وهندية نقية للعناية والصحة.</p>
+      </article>
+      <article class="card">
+        <h3 id="cat3Title">العسل الطبيعي</h3>
+        <p id="cat3Desc">عسل خام بجودة عالية ومصدر موثوق.</p>
+      </article>
+      <article class="card">
+        <h3 id="cat4Title">المكسرات والبذور</h3>
+        <p id="cat4Desc">جوز، فستق، لوز، كاجو، صنوبر وبزر الكتان.</p>
+      </article>
+    </section>
 
-  <div id="productsGrid" class="grid">
-    <div class="state">جاري تحميل الأصناف من الجدول...</div>
-  </div>
-
-  <div class="cart-bar">
-    <div>
-      <strong id="cartCount">السلة: 0 صنف</strong>
-      <div id="cartTotal" style="font-size:.85rem;color:var(--muted);">المجموع: 0</div>
-    </div>
-    <button id="sendOrderBtn" class="wa-btn" disabled>إرسال الطلب واتساب</button>
-  </div>
+    <section class="store-contact" aria-label="Contact and Location">
+      <a id="callLink" href="tel:+963981404139">اتصال: +963 981 404 139</a>
+      <a id="waLink" class="secondary" href="https://wa.me/963981404139" target="_blank" rel="noopener noreferrer">واتساب</a>
+      <a id="mapLink" href="https://share.google/2q7lLpGPKo3DnPUVw" target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
+    </section>
+  </main>
 
   <footer>
-    إنستغرام وفيسبوك: @barka99999
+    <span id="footerText">البَركةُ للعِطَارةِ والأعشَابِ — الرقة</span>
   </footer>
 
   <script>
-    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQupB-uZvxui9EEujNqrErYvNTie325CNQ8rZKqBWpw-e6Fj7DHxugnc9q4Lh4Bggh-lulOTp6H6F7Z/pub?output=csv";
-    const WHATSAPP_NUMBER = "963000000000"; // غيّر إلى رقم الواتساب الدولي بدون + أو أصفار بادئة
-
-    let products = [];
-    let activeCategory = "الكل";
-    const cart = new Map();
-
-    function parseCSV(text) {
-      const rows = [];
-      let row = [], cell = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
-        else if (ch === '"') { inQuotes = !inQuotes; }
-        else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
-        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-          if (ch === '\r' && next === '\n') i++;
-          row.push(cell.trim());
-          if (row.some(c => c !== "")) rows.push(row);
-          row = []; cell = "";
-        } else { cell += ch; }
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        title: "البَركةُ للعِطَارةِ والأعشَابِ",
+        tagline: "الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ",
+        address: "الرقة — دوار الدلة، شارع القطار، بناية العطيش",
+        catHeading: "أقسام المتجر",
+        cat1Title: "الأعشاب والتوابل",
+        cat1Desc: "أعشاب طبيعية وتوابل مختارة بعناية يومياً.",
+        cat2Title: "الزيوت المعصورة على البارد",
+        cat2Desc: "زيوت سورية وهندية نقية للعناية والصحة.",
+        cat3Title: "العسل الطبيعي",
+        cat3Desc: "عسل خام بجودة عالية ومصدر موثوق.",
+        cat4Title: "المكسرات والبذور",
+        cat4Desc: "جوز، فستق، لوز، كاجو، صنوبر وبزر الكتان.",
+        call: "اتصال: +963 981 404 139",
+        wa: "واتساب",
+        map: "موقعنا على الخريطة",
+        footer: "البَركةُ للعِطَارةِ والأعشَابِ — الرقة"
+      },
+      kmr: {
+        dir: "ltr",
+        title: "Al-Baraka — Şînahî û Bîber",
+        tagline: "Bereketa ku mala te tijî dike",
+        address: "Reqa — Çerxerêya Dellê, Kolana Qîtarê, Avahiya El-Etîş",
+        catHeading: "Beşên Dikanê",
+        cat1Title: "Giyayên Xwezayî û Bîber",
+        cat1Desc: "Giyayên şîfayê û bîberên teze yên hilbijartî.",
+        cat2Title: "Rûnên Sar-Pêçandî",
+        cat2Desc: "Rûnên Sûrî û Hindî yên saf ji bo tenduristiyê.",
+        cat3Title: "Hingivê Xwezayî",
+        cat3Desc: "Hingivê xav bi kalîteya bilind.",
+        cat4Title: "Gûz, Fistiq û Tov",
+        cat4Desc: "Gûz, fistiq, behîv, kaju, qevdek û tovê ketanê.",
+        call: "Telefon: +963 981 404 139",
+        wa: "WhatsApp",
+        map: "Cihê me li Nexşeyê",
+        footer: "Al-Baraka — Reqa"
+      },
+      en: {
+        dir: "ltr",
+        title: "Al-Baraka Herbs & Spices",
+        tagline: "Blessings that fill your home",
+        address: "Raqqa — Dallah Roundabout, Train St, Al-Atish Bldg",
+        catHeading: "Store Categories",
+        cat1Title: "Herbs & Spices",
+        cat1Desc: "Natural herbs and freshly selected spices.",
+        cat2Title: "Cold-Pressed Oils",
+        cat2Desc: "Pure Syrian and Indian oils for wellness and care.",
+        cat3Title: "Natural Honey",
+        cat3Desc: "Raw honey from trusted sources.",
+        cat4Title: "Nuts & Seeds",
+        cat4Desc: "Walnuts, pistachios, almonds, cashews, pine nuts, flaxseed.",
+        call: "Call: +963 981 404 139",
+        wa: "WhatsApp",
+        map: "Location on Map",
+        footer: "Al-Baraka Herbs & Spices — Raqqa"
+      },
+      fr: {
+        dir: "ltr",
+        title: "Al-Baraka Herbes & Épices",
+        tagline: "Une bénédiction qui remplit votre maison",
+        address: "Raqqa — Rond-point Dallah, Rue du Train, Imm. Al-Atish",
+        catHeading: "Catégories de la boutique",
+        cat1Title: "Herbes et épices",
+        cat1Desc: "Herbes naturelles et épices sélectionnées chaque jour.",
+        cat2Title: "Huiles pressées à froid",
+        cat2Desc: "Huiles syriennes et indiennes pures.",
+        cat3Title: "Miel naturel",
+        cat3Desc: "Miel brut de qualité supérieure.",
+        cat4Title: "Fruits secs et graines",
+        cat4Desc: "Noix, pistaches, amandes, noix de cajou, pignons, lin.",
+        call: "Appeler : +963 981 404 139",
+        wa: "WhatsApp",
+        map: "Voir sur la carte",
+        footer: "Al-Baraka Herbes & Épices — Raqqa"
+      },
+      hy: {
+        dir: "ltr",
+        title: "Ալ-Բարաքա — Խոտաբույսեր և Համեմունքներ",
+        tagline: "Օրհնություն, որը լցնում է ձեր տունը",
+        address: "Ռաքքա — Դալլահ շրջան, Գնացքի փողոց, Ալ-Աթիշ շենք",
+        catHeading: "Խանութի բաժիններ",
+        cat1Title: "Խոտաբույսեր և համեմունքներ",
+        cat1Desc: "Բնական խոտաբույսեր և ընտրված համեմունքներ։",
+        cat2Title: "Սառը մամլման յուղեր",
+        cat2Desc: "Մաքուր սիրիական և հնդկական յուղեր։",
+        cat3Title: "Բնական մեղր",
+        cat3Desc: "Որակյալ հում մեղր վստահելի աղբյուրից։",
+        cat4Title: "Ընդեղեն և սերմեր",
+        cat4Desc: "Ընկույզ, պիստակ, նուշ, հնդկական ընկույզ, կտավատ։",
+        call: "Զանգահարել՝ +963 981 404 139",
+        wa: "WhatsApp",
+        map: "Քարտեզի հղում",
+        footer: "Ալ-Բարաքա — Ռաքքա"
+      },
+      syr: {
+        dir: "rtl",
+        title: "ܐܠ-ܒܪܟܐ — ܥܣܒܐ ܘܒܗܪ̈ܬܐ",
+        tagline: "ܒܘܪܟܬܐ ܕܡܠܝܐ ܒܝܬܟ",
+        address: "ܪܩܐ — ܕܘܐܪ ܐܠܕܠܐ، ܫܪܥܐ ܕܩܛܪܐ",
+        catHeading: "ܡܢܘ̈ܬܐ ܕܚܢܘܬܐ",
+        cat1Title: "ܥܣܒܐ ܘܒܗܪ̈ܬܐ",
+        cat1Desc: "ܥܣܒܐ ܟܝܢܝܐ ܘܒܗܪ̈ܬܐ ܓܒܝܐ.",
+        cat2Title: "ܡܫܚܐ ܕܥܨܝܪ̈ܐ ܒܩܪܝܪܘܬܐ",
+        cat2Desc: "ܡܫܚܐ ܣܘܪ̈ܝܐ ܘܗܢܕ̈ܝܐ ܕܟܝܐ.",
+        cat3Title: "ܕܒܫܐ ܟܝܢܝܐ",
+        cat3Desc: "ܕܒܫܐ ܕܐܝܬ ܠܗ ܛܒܘܬܐ ܪܒܬܐ.",
+        cat4Title: "ܦܐܪ̈ܐ ܝܒܝܫܐ ܘܙܪ̈ܥܐ",
+        cat4Desc: "ܓܘܙܐ، ܦܣܬܩܐ، ܠܘܙܐ ܘܙܪܥܐ ܕܟܬܢܐ.",
+        call: "ܩܪܝ: +963 981 404 139",
+        wa: "WhatsApp",
+        map: "ܐܬܪܐ ܒܟܪܛܝܣܐ",
+        footer: "ܐܠ-ܒܪܟܐ — ܪܩܐ"
+      },
+      ckb: {
+        dir: "rtl",
+        title: "ئەلبەرەکە — گیا و بەهارات",
+        tagline: "بەرەکەتێک کە ماڵەکەت پڕ دەکات",
+        address: "ڕەققە — چوارڕێیانی دەللە، شەقامی شەمەندەفەر، بینای عەتیش",
+        catHeading: "بەشەکانی فرۆشگا",
+        cat1Title: "گیا و بەهارات",
+        cat1Desc: "گیای سروشتی و بەهاراتی هەڵبژێردراوی ڕۆژانە.",
+        cat2Title: "ڕۆنی گوشراوی سارد",
+        cat2Desc: "ڕۆنی سووری و هیندی پاک بۆ تەندروستی.",
+        cat3Title: "هەنگوینی سروشتی",
+        cat3Desc: "هەنگوینی خاو بە کوالێتی بەرز.",
+        cat4Title: "چەرەس و تۆو",
+        cat4Desc: "گوێز، فستق، بادەم، کاژوو، سنەوبەر و تۆوی کەتان.",
+        call: "پەیوەندی: +963 981 404 139",
+        wa: "WhatsApp",
+        map: "شوێنمان لە نەخشە",
+        footer: "ئەلبەرەکە — ڕەققە"
+      },
+      fa: {
+        dir: "rtl",
+        title: "البرکه — عطاری و گیاهان دارویی",
+        tagline: "برکتی که خانه‌تان را پر می‌کند",
+        address: "رقه — میدان دله، خیابان قطار، ساختمان العطیش",
+        catHeading: "بخش‌های فروشگاه",
+        cat1Title: "گیاهان و ادویه‌ها",
+        cat1Desc: "گیاهان طبیعی و ادویه‌های تازه منتخب.",
+        cat2Title: "روغن‌های پرس سرد",
+        cat2Desc: "روغن‌های خالص سوری و هندی.",
+        cat3Title: "عسل طبیعی",
+        cat3Desc: "عسل خام با کیفیت و اصالت مطمئن.",
+        cat4Title: "آجیل و دانه‌ها",
+        cat4Desc: "گردو، پسته، بادام، بادام هندی، کاج و بذر کتان.",
+        call: "تماس: +963 981 404 139",
+        wa: "واتساپ",
+        map: "موقعیت روی نقشه",
+        footer: "البرکه — رقه"
+      },
+      tr: {
+        dir: "ltr",
+        title: "Al-Baraka Aktar ve Baharat",
+        tagline: "Evinizi dolduran bereket",
+        address: "Rakka — Dallah Kavşağı, Tren Cad., Al-Atish Binasi",
+        catHeading: "Mağaza Bölümleri",
+        cat1Title: "Bitkiler ve Baharatlar",
+        cat1Desc: "Doğal bitkiler ve günlük seçilmiş baharatlar.",
+        cat2Title: "Soğuk Sıkım Yağlar",
+        cat2Desc: "Saf Suriye ve Hint yağları.",
+        cat3Title: "Doğal Bal",
+        cat3Desc: "Güvenilir kaynaklı ham bal.",
+        cat4Title: "Kuruyemiş ve Tohumlar",
+        cat4Desc: "Ceviz, Antep fıstığı, badem, kaju, çam fıstığı, keten tohumu.",
+        call: "Ara: +963 981 404 139",
+        wa: "WhatsApp",
+        map: "Haritada Konum",
+        footer: "Al-Baraka — Rakka"
+      },
+      es: {
+        dir: "ltr",
+        title: "Al-Baraka Hierbas y Especias",
+        tagline: "Bendición que llena tu hogar",
+        address: "Raqqa — Rotonda Dallah, Calle del Tren, Edif. Al-Atish",
+        catHeading: "Categorías de la tienda",
+        cat1Title: "Hierbas y especias",
+        cat1Desc: "Hierbas naturales y especias seleccionadas a diario.",
+        cat2Title: "Aceites prensados en frío",
+        cat2Desc: "Aceites puros sirios e indios.",
+        cat3Title: "Miel natural",
+        cat3Desc: "Miel cruda de origen confiable.",
+        cat4Title: "Frutos secos y semillas",
+        cat4Desc: "Nueces, pistachos, almendras, anacardos, piñones, lino.",
+        call: "Llamar: +963 981 404 139",
+        wa: "WhatsApp",
+        map: "Ubicación en el mapa",
+        footer: "Al-Baraka — Raqqa"
       }
-      if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
-      return rows.slice(1).map((r, idx) => ({
-        id: idx + 1,
-        name: r[0] || "",
-        category: r[1] || "عام",
-        price: Number(String(r[2] || "0").replace(/[^\d.]/g, "")) || 0,
-        weight: r[3] || "",
-        status: r[4] || "متوفر"
-      })).filter(p => p.name);
-    }
-
-    function renderCategories() {
-      const cats = ["الكل", ...new Set(products.map(p => p.category).filter(Boolean))];
-      const bar = document.getElementById("catsBar");
-      bar.innerHTML = "";
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => { activeCategory = cat; renderCategories(); renderProducts(); };
-        bar.appendChild(btn);
-      });
-    }
-
-    function renderProducts() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const grid = document.getElementById("productsGrid");
-      const filtered = products.filter(p => {
-        const matchCat = activeCategory === "الكل" || p.category === activeCategory;
-        const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="state">لا توجد أصناف مطابقة.</div>';
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => {
-        const available = !/غير متوفر|نفد|out/i.test(p.status);
-        const qty = cart.get(p.id)?.qty || 0;
-        return `
-          <div class="card">
-            <div>
-              <span class="cat-tag">${p.category}</span>
-              <h3 class="name">${p.name}</h3>
-              <div class="meta">${p.weight || ""} ${!available ? '• <span class="status-out">غير متوفر</span>' : ''}</div>
-            </div>
-            <div>
-              <div class="price-row">
-                <span class="price">${p.price ? p.price.toLocaleString() : "حسب الوزن"}</span>
-                ${qty ? `<span style="font-size:.85rem;font-weight:700;">في السلة: ${qty}</span>` : ""}
-              </div>
-              <button class="btn" style="margin-top:8px;" ${!available ? "disabled" : ""} onclick="addToCart(${p.id})">
-                ${available ? "أضف إلى السلة" : "غير متوفر"}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.addToCart = function(id) {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      const current = cart.get(id)?.qty || 0;
-      cart.set(id, { item: p, qty: current + 1 });
-      updateCartBar();
-      renderProducts();
     };
 
-    function updateCartBar() {
-      let count = 0, total = 0;
-      cart.forEach(({ item, qty }) => {
-        count += qty;
-        total += (item.price || 0) * qty;
-      });
-      document.getElementById("cartCount").textContent = `السلة: ${count} صنف`;
-      document.getElementById("cartTotal").textContent = `المجموع: ${total.toLocaleString()}`;
-      document.getElementById("sendOrderBtn").disabled = count === 0;
+    const langSelect = document.getElementById("langSelect");
+    const savedLang = localStorage.getItem("alBarakaLang") || "ar";
+
+    function applyLang(code) {
+      const t = I18N[code] || I18N.ar;
+      document.documentElement.lang = code;
+      document.documentElement.dir = t.dir;
+      langSelect.value = code;
+
+      document.title = t.title;
+      document.getElementById("storeTitle").textContent = t.title;
+      document.getElementById("storeTagline").textContent = t.tagline;
+      document.getElementById("storeAddress").textContent = t.address;
+      document.getElementById("catHeading").textContent = t.catHeading;
+      document.getElementById("cat1Title").textContent = t.cat1Title;
+      document.getElementById("cat1Desc").textContent = t.cat1Desc;
+      document.getElementById("cat2Title").textContent = t.cat2Title;
+      document.getElementById("cat2Desc").textContent = t.cat2Desc;
+      document.getElementById("cat3Title").textContent = t.cat3Title;
+      document.getElementById("cat3Desc").textContent = t.cat3Desc;
+      document.getElementById("cat4Title").textContent = t.cat4Title;
+      document.getElementById("cat4Desc").textContent = t.cat4Desc;
+      document.getElementById("callLink").textContent = t.call;
+      document.getElementById("waLink").textContent = t.wa;
+      document.getElementById("mapLink").textContent = t.map;
+      document.getElementById("footerText").textContent = t.footer;
+
+      localStorage.setItem("alBarakaLang", code);
     }
 
-    document.getElementById("sendOrderBtn").onclick = () => {
-      if (!cart.size) return;
-      const lines = ["مرحباً، أود طلب الأصناف التالية من البَركةُ للعِطَارةِ والأعشَابِ:", ""];
-      let total = 0;
-      cart.forEach(({ item, qty }) => {
-        const sub = (item.price || 0) * qty;
-        total += sub;
-        lines.push(`• ${item.name} (${item.weight}) × ${qty}${item.price ? ` = ${sub.toLocaleString()}` : ""}`);
-      });
-      lines.push("", `المجموع: ${total.toLocaleString()}`);
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank");
-    };
+    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
+    applyLang(savedLang);
 
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
-
-    fetch(CSV_URL)
-      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-      .then(text => {
-        products = parseCSV(text);
-        renderCategories();
-        renderProducts();
-      })
-      .catch(() => {
-        document.getElementById("productsGrid").innerHTML =
-          '<div class="state">تعذّر تحميل الجدول حالياً. تأكد من الاتصال بالإنترنت.</div>';
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
       });
+    }
   </script>
 </body>
 </html>
