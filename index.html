@@ -25,10 +25,14 @@
     .address-line { display:inline-block; background:rgba(255,255,255,.14); padding:6px 14px; border-radius:999px; font-size:.95rem; }
     main { max-width:1040px; margin:0 auto; padding:28px 16px 48px; }
     .section-title { margin:0 0 14px; font-size:1.35rem; color:var(--primary); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:28px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:24px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
     .card h3 { margin:0 0 6px; font-size:1.1rem; color:var(--primary-2); }
     .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    .info-box { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:24px; display:grid; gap:10px; }
+    .info-row { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; }
+    .info-label { font-weight:800; color:var(--primary); }
+    .info-text { color:var(--text); font-size:.96rem; }
     .store-contact { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; }
     .store-contact a { text-decoration:none; padding:12px 18px; border-radius:12px; font-weight:700; background:var(--primary); color:#fff; }
     .store-contact a.secondary { background:var(--accent); }
@@ -67,8 +71,19 @@
       <article class="card"><h3 id="cat3Title">العسل الطبيعي</h3><p id="cat3Desc">عسل خام بجودة عالية ومصدر موثوق.</p></article>
       <article class="card"><h3 id="cat4Title">المكسرات والبذور</h3><p id="cat4Desc">جوز، فستق، لوز، كاجو، صنوبر وبزر الكتان.</p></article>
     </section>
+
+    <section class="info-box" aria-label="Store hours and pricing notice">
+      <div class="info-row">
+        <span id="hoursLabel" class="info-label">ساعات العمل والرد على الزبائن:</span>
+        <span id="hoursText" class="info-text">من 07:00 صباحاً إلى 07:00 مساءً (عدا يوم الجمعة)</span>
+      </div>
+      <div class="info-row">
+        <span id="priceLabel" class="info-label">ملاحظة الأسعار:</span>
+        <span id="priceText" class="info-text">الأسعار متغيرة وغير ثابتة حسب السوق والوزن؛ يُرجى الاستفسار عبر واتساب.</span>
+      </div>
+    </section>
+
     <section class="store-contact">
-      <a id="callLink" href="tel:+963981404139">اتصال: +963 981 404 139</a>
       <a id="waLink" class="secondary" href="https://wa.me/963981404139" target="_blank" rel="noopener noreferrer">واتساب</a>
       <a id="mapLink" href="https://share.google/2q7lLpGPKo3DnPUVw" target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
       <a id="fbLink" class="social" href="https://www.facebook.com/barka99999" target="_blank" rel="noopener noreferrer">فيسبوك</a>
@@ -78,14 +93,14 @@
   <footer><span id="footerText">البَركةُ للعِطَارةِ والأعشَابِ — الرقة</span></footer>
   <script>
     const I18N = {
-      ar: { dir:"rtl", title:"البَركةُ للعِطَارةِ والأعشَابِ", tagline:"الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ", address:"الرقة — دوار الدلة، شارع القطار، بناية العطيش", catHeading:"أقسام المتجر", cat1Title:"الأعشاب والتوابل", cat1Desc:"أعشاب طبيعية وتوابل مختارة بعناية يومياً.", cat2Title:"الزيوت المعصورة على البارد", cat2Desc:"زيوت سورية وهندية نقية للعناية والصحة.", cat3Title:"العسل الطبيعي", cat3Desc:"عسل خام بجودة عالية ومصدر موثوق.", cat4Title:"المكسرات والبذور", cat4Desc:"جوز، فستق، لوز، كاجو، صنوبر وبزر الكتان.", call:"اتصال: +963 981 404 139", wa:"واتساب", map:"موقعنا على الخريطة", fb:"فيسبوك", ig:"إنستغرام", footer:"البَركةُ للعِطَارةِ والأعشَابِ — الرقة" },
-      en: { dir:"ltr", title:"Al-Baraka Herbs & Spices", tagline:"Blessings that fill your home", address:"Raqqa — Dallah Roundabout, Train St, Al-Atish Bldg", catHeading:"Store Categories", cat1Title:"Herbs & Spices", cat1Desc:"Natural herbs and freshly selected spices.", cat2Title:"Cold-Pressed Oils", cat2Desc:"Pure Syrian and Indian oils.", cat3Title:"Natural Honey", cat3Desc:"Raw honey from trusted sources.", cat4Title:"Nuts & Seeds", cat4Desc:"Walnuts, pistachios, almonds, cashews, pine nuts, flaxseed.", call:"Call: +963 981 404 139", wa:"WhatsApp", map:"Location on Map", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka Herbs & Spices — Raqqa" },
-      kmr: { dir:"ltr", title:"Al-Baraka — Şînahî û Bîber", tagline:"Bereketa ku mala te tijî dike", address:"Reqa — Çerxerêya Dellê, Kolana Qîtarê", catHeading:"Beşên Dikanê", cat1Title:"Giyayên Xwezayî", cat1Desc:"Giyayên şîfayê û bîberên teze.", cat2Title:"Rûnên Sar-Pêçandî", cat2Desc:"Rûnên Sûrî û Hindî yên saf.", cat3Title:"Hingivê Xwezayî", cat3Desc:"Hingivê xav bi kalîte.", cat4Title:"Gûz û Tov", cat4Desc:"Gûz, fistiq, behîv û tovê ketanê.", call:"Telefon: +963 981 404 139", wa:"WhatsApp", map:"Nexşe", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Reqa" },
-      ckb: { dir:"rtl", title:"ئەلبەرەکە — گیا و بەهارات", tagline:"بەرەکەتێک کە ماڵەکەت پڕ دەکات", address:"ڕەققە — چوارڕێیانی دەللە، شەقامی شەمەندەفەر", catHeading:"بەشەکانی فرۆشگا", cat1Title:"گیا و بەهارات", cat1Desc:"گیای سروشتی و بەهارات.", cat2Title:"ڕۆنی گوشراوی سارد", cat2Desc:"ڕۆنی سووری و هیندی پاک.", cat3Title:"هەنگوینی سروشتی", cat3Desc:"هەنگوینی خاو.", cat4Title:"چەرەس و تۆو", cat4Desc:"گوێز، فستق، بادەم و کەتان.", call:"پەیوەندی: +963 981 404 139", wa:"WhatsApp", map:"نەخشە", fb:"Facebook", ig:"Instagram", footer:"ئەلبەرەکە — ڕەققە" },
-      tr: { dir:"ltr", title:"Al-Baraka Aktar ve Baharat", tagline:"Evinizi dolduran bereket", address:"Rakka — Dallah Kavşağı, Tren Cad.", catHeading:"Mağaza Bölümleri", cat1Title:"Bitkiler ve Baharatlar", cat1Desc:"Doğal bitkiler ve baharatlar.", cat2Title:"Soğuk Sıkım Yağlar", cat2Desc:"Saf Suriye ve Hint yağları.", cat3Title:"Doğal Bal", cat3Desc:"Ham bal.", cat4Title:"Kuruyemiş ve Tohumlar", cat4Desc:"Ceviz, fıstık, badem ve keten.", call:"Ara: +963 981 404 139", wa:"WhatsApp", map:"Harita", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Rakka" },
-      fa: { dir:"rtl", title:"البرکه — عطاری و گیاهان دارویی", tagline:"برکتی که خانه‌تان را پر می‌کند", address:"رقه — میدان دله، خیابان قطار", catHeading:"بخش‌های فروشگاه", cat1Title:"گیاهان و ادویه‌ها", cat1Desc:"گیاهان طبیعی و ادویه.", cat2Title:"روغن‌های پرس سرد", cat2Desc:"روغن‌های خالص سوری و هندی.", cat3Title:"عسل طبیعی", cat3Desc:"عسل خام.", cat4Title:"آجیل و دانه‌ها", cat4Desc:"گردو، پسته، بادام و کتان.", call:"تماس: +963 981 404 139", wa:"واتساپ", map:"نقشه", fb:"فیسبوک", ig:"اینستاگرام", footer:"البرکه — رقه" },
-      fr: { dir:"ltr", title:"Al-Baraka Herbes & Épices", tagline:"Une bénédiction qui remplit votre maison", address:"Raqqa — Rond-point Dallah", catHeading:"Catégories", cat1Title:"Herbes et épices", cat1Desc:"Herbes et épices naturelles.", cat2Title:"Huiles pressées à froid", cat2Desc:"Huiles pures.", cat3Title:"Miel naturel", cat3Desc:"Miel brut.", cat4Title:"Fruits secs", cat4Desc:"Noix, pistaches, amandes.", call:"Appeler : +963 981 404 139", wa:"WhatsApp", map:"Carte", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa" },
-      es: { dir:"ltr", title:"Al-Baraka Hierbas y Especias", tagline:"Bendición que llena tu hogar", address:"Raqqa — Rotonda Dallah", catHeading:"Categorías", cat1Title:"Hierbas y especias", cat1Desc:"Hierbas y especias naturales.", cat2Title:"Aceites prensados en frío", cat2Desc:"Aceites puros.", cat3Title:"Miel natural", cat3Desc:"Miel cruda.", cat4Title:"Frutos secos", cat4Desc:"Nueces, pistachos, almendras.", call:"Llamar: +963 981 404 139", wa:"WhatsApp", map:"Mapa", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa" }
+      ar: { dir:"rtl", title:"البَركةُ للعِطَارةِ والأعشَابِ", tagline:"الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ", address:"الرقة — دوار الدلة، شارع القطار، بناية العطيش", catHeading:"أقسام المتجر", cat1Title:"الأعشاب والتوابل", cat1Desc:"أعشاب طبيعية وتوابل مختارة بعناية يومياً.", cat2Title:"الزيوت المعصورة على البارد", cat2Desc:"زيوت سورية وهندية نقية للعناية والصحة.", cat3Title:"العسل الطبيعي", cat3Desc:"عسل خام بجودة عالية ومصدر موثوق.", cat4Title:"المكسرات والبذور", cat4Desc:"جوز، فستق، لوز، كاجو، صنوبر وبزر الكتان.", hoursLabel:"ساعات العمل والرد على الزبائن:", hoursText:"من 07:00 صباحاً إلى 07:00 مساءً (عدا يوم الجمعة)", priceLabel:"ملاحظة الأسعار:", priceText:"الأسعار متغيرة وغير ثابتة حسب السوق والوزن؛ يُرجى الاستفسار عبر واتساب.", wa:"واتساب", map:"موقعنا على الخريطة", fb:"فيسبوك", ig:"إنستغرام", footer:"البَركةُ للعِطَارةِ والأعشَابِ — الرقة" },
+      en: { dir:"ltr", title:"Al-Baraka Herbs & Spices", tagline:"Blessings that fill your home", address:"Raqqa — Dallah Roundabout, Train St, Al-Atish Bldg", catHeading:"Store Categories", cat1Title:"Herbs & Spices", cat1Desc:"Natural herbs and freshly selected spices.", cat2Title:"Cold-Pressed Oils", cat2Desc:"Pure Syrian and Indian oils.", cat3Title:"Natural Honey", cat3Desc:"Raw honey from trusted sources.", cat4Title:"Nuts & Seeds", cat4Desc:"Walnuts, pistachios, almonds, cashews, pine nuts, flaxseed.", hoursLabel:"Hours & Customer Support:", hoursText:"07:00 AM – 07:00 PM (Except Friday)", priceLabel:"Pricing Note:", priceText:"Prices vary and are not fixed depending on market and weight; ask on WhatsApp.", wa:"WhatsApp", map:"Location on Map", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka Herbs & Spices — Raqqa" },
+      kmr: { dir:"ltr", title:"Al-Baraka — Şînahî û Bîber", tagline:"Bereketa ku mala te tijî dike", address:"Reqa — Çerxerêya Dellê, Kolana Qîtarê", catHeading:"Beşên Dikanê", cat1Title:"Giyayên Xwezayî", cat1Desc:"Giyayên şîfayê û bîberên teze.", cat2Title:"Rûnên Sar-Pêçandî", cat2Desc:"Rûnên Sûrî û Hindî yên saf.", cat3Title:"Hingivê Xwezayî", cat3Desc:"Hingivê xav bi kalîte.", cat4Title:"Gûz û Tov", cat4Desc:"Gûz, fistiq, behîv û tovê ketanê.", hoursLabel:"Demên Xebatê û Bersivê:", hoursText:"07:00 – 19:00 (Ji bilî roja Înê)", priceLabel:"Nîşeya Bihayan:", priceText:"Biha ne sabît in û li gorî bazarê diguherin; li ser WhatsApp bipirsin.", wa:"WhatsApp", map:"Nexşe", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Reqa" },
+      ckb: { dir:"rtl", title:"ئەلبەرەکە — گیا و بەهارات", tagline:"بەرەکەتێک کە ماڵەکەت پڕ دەکات", address:"ڕەققە — چوارڕێیانی دەللە، شەقامی شەمەندەفەر", catHeading:"بەشەکانی فرۆشگا", cat1Title:"گیا و بەهارات", cat1Desc:"گیای سروشتی و بەهارات.", cat2Title:"ڕۆنی گوشراوی سارد", cat2Desc:"ڕۆنی سووری و هیندی پاک.", cat3Title:"هەنگوینی سروشتی", cat3Desc:"هەنگوینی خاو.", cat4Title:"چەرەس و تۆو", cat4Desc:"گوێز، فستق، بادەم و کەتان.", hoursLabel:"کاتەکانی کارکردن و وەڵامدانەوە:", hoursText:"07:00 بەیانی – 07:00 ئێوارە (جگە لە ڕۆژی هەینی)", priceLabel:"تێبینی نرخ:", priceText:"نرخەکان جێگیر نین و بەپێی بازاڕ دەگۆڕێن؛ لە واتساپ بپرسن.", wa:"WhatsApp", map:"نەخشە", fb:"Facebook", ig:"Instagram", footer:"ئەلبەرەکە — ڕەققە" },
+      tr: { dir:"ltr", title:"Al-Baraka Aktar ve Baharat", tagline:"Evinizi dolduran bereket", address:"Rakka — Dallah Kavşağı, Tren Cad.", catHeading:"Mağaza Bölümleri", cat1Title:"Bitkiler ve Baharatlar", cat1Desc:"Doğal bitkiler ve baharatlar.", cat2Title:"Soğuk Sıkım Yağlar", cat2Desc:"Saf Suriye ve Hint yağları.", cat3Title:"Doğal Bal", cat3Desc:"Ham bal.", cat4Title:"Kuruyemiş ve Tohumlar", cat4Desc:"Ceviz, fıstık, badem ve keten.", hoursLabel:"Çalışma ve Destek Saatleri:", hoursText:"07:00 – 19:00 (Cuma hariç)", priceLabel:"Fiyat Notu:", priceText:"Fiyatlar sabit değildir ve piyasa/ağırlığa göre değişir; WhatsApp'tan sorunuz.", wa:"WhatsApp", map:"Harita", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Rakka" },
+      fa: { dir:"rtl", title:"البرکه — عطاری و گیاهان دارویی", tagline:"برکتی که خانه‌تان را پر می‌کند", address:"رقه — میدان دله، خیابان قطار", catHeading:"بخش‌های فروشگاه", cat1Title:"گیاهان و ادویه‌ها", cat1Desc:"گیاهان طبیعی و ادویه.", cat2Title:"روغن‌های پرس سرد", cat2Desc:"روغن‌های خالص سوری و هندی.", cat3Title:"عسل طبیعی", cat3Desc:"عسل خام.", cat4Title:"آجیل و دانه‌ها", cat4Desc:"گردو، پسته، بادام و کتان.", hoursLabel:"ساعات کاری و پاسخ‌گویی:", hoursText:"۰۷:۰۰ صبح تا ۱۹:۰۰ عصر (به‌جز روز جمعه)", priceLabel:"توضیح قیمت:", priceText:"قیمت‌ها ثابت نیست و بر اساس بازار و وزن تغییر می‌کند؛ در واتساپ بپرسید.", wa:"واتساپ", map:"نقشه", fb:"فیسبوک", ig:"اینستاگرام", footer:"البرکه — رقه" },
+      fr: { dir:"ltr", title:"Al-Baraka Herbes & Épices", tagline:"Une bénédiction qui remplit votre maison", address:"Raqqa — Rond-point Dallah", catHeading:"Catégories", cat1Title:"Herbes et épices", cat1Desc:"Herbes et épices naturelles.", cat2Title:"Huiles pressées à froid", cat2Desc:"Huiles pures.", cat3Title:"Miel naturel", cat3Desc:"Miel brut.", cat4Title:"Fruits secs", cat4Desc:"Noix, pistaches, amandes.", hoursLabel:"Horaires et support :", hoursText:"07h00 – 19h00 (Sauf le vendredi)", priceLabel:"Prix :", priceText:"Prix variables selon le marché et le poids ; demandez sur WhatsApp.", wa:"WhatsApp", map:"Carte", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa" },
+      es: { dir:"ltr", title:"Al-Baraka Hierbas y Especias", tagline:"Bendición que llena tu hogar", address:"Raqqa — Rotonda Dallah", catHeading:"Categorías", cat1Title:"Hierbas y especias", cat1Desc:"Hierbas y especias naturales.", cat2Title:"Aceites prensados en frío", cat2Desc:"Aceites puros.", cat3Title:"Miel natural", cat3Desc:"Miel cruda.", cat4Title:"Frutos secos", cat4Desc:"Nueces, pistachos, almendras.", hoursLabel:"Horario y atención:", hoursText:"07:00 – 19:00 (Excepto viernes)", priceLabel:"Precios:", priceText:"Precios variables y no fijos según mercado y peso; consulta por WhatsApp.", wa:"WhatsApp", map:"Mapa", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa" }
     };
     const langSelect = document.getElementById("langSelect");
     function applyLang(code) {
@@ -93,8 +108,12 @@
       document.documentElement.lang = code;
       document.documentElement.dir = t.dir;
       langSelect.value = code;
-      for (const k of ["title","tagline","address","catHeading","cat1Title","cat1Desc","cat2Title","cat2Desc","cat3Title","cat3Desc","cat4Title","cat4Desc","call","wa","map","fb","ig","footer"]) {
-        const mapId = { title:"storeTitle", tagline:"storeTagline", address:"storeAddress", call:"callLink", wa:"waLink", map:"mapLink", fb:"fbLink", ig:"igLink", footer:"footerText" };
+      const mapId = {
+        title:"storeTitle", tagline:"storeTagline", address:"storeAddress",
+        hoursLabel:"hoursLabel", hoursText:"hoursText", priceLabel:"priceLabel", priceText:"priceText",
+        wa:"waLink", map:"mapLink", fb:"fbLink", ig:"igLink", footer:"footerText"
+      };
+      for (const k of ["title","tagline","address","catHeading","cat1Title","cat1Desc","cat2Title","cat2Desc","cat3Title","cat3Desc","cat4Title","cat4Desc","hoursLabel","hoursText","priceLabel","priceText","wa","map","fb","ig","footer"]) {
         const el = document.getElementById(mapId[k] || k);
         if (el) el.textContent = t[k];
       }
