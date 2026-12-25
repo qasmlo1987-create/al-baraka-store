@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>البَركةُ للعِطَارةِ والأعشَابِ</title>
+  <title>البركة للعطارة والأعشاب</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#14532d" />
   <style>
@@ -21,13 +21,13 @@
     }
     *, *::before, *::after { box-sizing:border-box; }
     html, body { width:100%; max-width:100%; overflow-x:clip; margin:0; padding:0; scroll-behavior:smooth; }
-    body { font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); }
     header, main, footer, section { max-width:100%; }
 
-    header { position:relative; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:var(--surface); padding:72px 18px 34px; text-align:center; }
-    .brand-logo { position:absolute; top:14px; inset-inline-start:14px; width:52px; height:52px; object-fit:contain; border-radius:12px; background:var(--surface); padding:4px; }
+    header { position:relative; background:linear-gradient(135deg,var(--primary),var(--primary-2)); color:var(--surface); padding:24px 16px 26px; text-align:center; border-bottom:4px solid var(--accent); }
+    .brand-logo { position:absolute; top:14px; inset-inline-start:14px; width:52px; height:52px; border-radius:12px; background:var(--surface); padding:4px; object-fit:contain; }
     .lang-wrap { position:absolute; top:14px; inset-inline-end:14px; }
-    .lang-select { padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--primary); font-weight:700; font-size:14px; }
+    .lang-select { padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--primary); font-weight:700; cursor:pointer; }
     h1 { margin:0 0 8px; font-size:clamp(1.5rem,3.5vw,2.2rem); }
     .tagline { margin:0 auto 12px; max-width:680px; opacity:.95; }
     .address-line { display:inline-block; background:rgba(250,245,236,.16); border:1px solid rgba(250,245,236,.28); padding:6px 14px; border-radius:999px; font-size:.92rem; }
@@ -36,48 +36,49 @@
     .block { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; }
     .section-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
     .section-title { margin:0; font-size:1.12rem; color:var(--primary); font-weight:800; }
-    .mini-actions { display:flex; gap:6px; }
-    .mini-btn { border:1px solid var(--border); background:var(--bg); color:var(--primary); border-radius:999px; padding:5px 11px; font-size:.8rem; font-weight:700; cursor:pointer; }
+    .mini-actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .mini-btn { border:1px solid var(--border); background:var(--bg); color:var(--primary); border-radius:999px; padding:6px 12px; font-size:.85rem; font-weight:700; cursor:pointer; }
+    .mini-btn:hover { background:var(--surface-2); }
 
     .accordion-list { display:grid; gap:8px; }
     details.cat-acc { border:1px solid var(--border); border-radius:12px; background:var(--bg); overflow:hidden; }
     details.cat-acc[open] { background:var(--surface); border-color:var(--primary-2); }
-    summary.cat-summary {
-      list-style:none; cursor:pointer; padding:12px 14px;
-      display:flex; justify-content:space-between; align-items:center; gap:10px;
-      font-weight:800; color:var(--primary); user-select:none;
-    }
+    summary.cat-summary { list-style:none; cursor:pointer; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:800; color:var(--primary); user-select:none; }
     summary.cat-summary::-webkit-details-marker { display:none; }
     .cat-left { display:flex; align-items:center; gap:8px; }
-    .cat-count { background:var(--surface-2); color:var(--primary); border-radius:999px; padding:2px 9px; font-size:.78rem; font-weight:700; }
+    .cat-count { background:var(--surface-2); color:var(--primary); border-radius:999px; padding:2px 9px; font-size:.8rem; }
     .cat-arrow { font-size:.85rem; color:var(--muted); transition:transform .2s ease; }
     details.cat-acc[open] .cat-arrow { transform:rotate(180deg); }
-
     .cat-body { padding:0 12px 12px; }
+
     .products-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
     @media (min-width:760px) { .products-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    .prod-card { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 11px; display:flex; flex-direction:column; gap:4px; }
-    .prod-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+    @media (min-width:1020px) { .products-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    .prod-card { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 11px; display:flex; flex-direction:column; gap:6px; }
+    .prod-top { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
     .prod-cat { font-size:.72rem; font-weight:700; color:var(--accent); }
-    .prod-status { font-size:.7rem; background:var(--surface-2); padding:1px 7px; border-radius:999px; color:var(--primary); font-weight:700; }
+    .prod-status { font-size:.7rem; background:var(--surface-2); color:var(--primary); border-radius:999px; padding:1px 7px; font-weight:700; }
+    .prod-status.out { background:#fee2e2; color:#991b1b; }
     .prod-name { margin:0; font-size:.94rem; color:var(--primary); font-weight:800; line-height:1.25; }
-    .prod-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px; font-size:.79rem; color:var(--muted); }
+    .prod-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px; font-size:.8rem; color:var(--muted); }
     .prod-price { font-weight:700; color:var(--primary-2); }
+    .order-wa-btn { margin-top:auto; width:100%; border:0; border-radius:8px; padding:8px 10px; background:var(--primary); color:var(--surface); font-weight:700; font-size:.84rem; cursor:pointer; }
+    .order-wa-btn:hover { background:var(--primary-2); }
 
     .search-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-    .search-input, .filter-select { padding:10px 13px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.92rem; }
+    .search-input, .filter-select { padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.94rem; }
     .search-input { flex:1; min-width:190px; }
-    .clear-btn { border:1px solid var(--border); background:var(--surface-2); color:var(--primary); border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer; }
+    .clear-btn { border:1px solid var(--border); background:var(--surface-2); color:var(--primary); border-radius:10px; padding:10px 14px; font-weight:700; cursor:pointer; }
     .search-status { margin:8px 0 0; font-size:.86rem; color:var(--muted); }
 
-    .info-box { background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:15px; display:grid; gap:8px; }
+    .info-box { background:var(--surface-2); border-radius:12px; padding:12px 14px; display:grid; gap:6px; }
     .info-row { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:baseline; }
     .info-label { font-weight:800; color:var(--primary); font-size:.94rem; }
     .info-text { color:var(--text); font-size:.92rem; }
 
-    .store-contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; }
+    .store-contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     @media (min-width:640px) { .store-contact { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-    .store-contact a { text-align:center; text-decoration:none; padding:11px 12px; border-radius:12px; font-weight:700; font-size:.92rem; background:var(--primary); color:var(--surface); }
+    .store-contact a { display:block; text-align:center; text-decoration:none; padding:11px 12px; border-radius:10px; font-weight:700; color:var(--surface); background:var(--primary); }
     .store-contact a.secondary { background:var(--accent); }
     .store-contact a.social { background:#27382e; }
 
@@ -102,8 +103,8 @@
         <option value="zgh">ⵜⴰⵎⴰⵣⵉⵖⵜ</option>
       </select>
     </div>
-    <h1 id="storeTitle">البَركةُ للعِطَارةِ والأعشَابِ</h1>
-    <p id="storeTagline" class="tagline">الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ</p>
+    <h1 id="storeTitle">البركة للعطارة والأعشاب</h1>
+    <p id="storeTagline" class="tagline">البركة خيرٌ يملأ بيتك</p>
     <div id="storeAddress" class="address-line">الرقة — دوار الدلة، شارع القطار، بناية العطيش</div>
   </header>
 
@@ -131,75 +132,198 @@
       <p id="searchStatus" class="search-status"></p>
     </section>
 
-    <section class="info-box" aria-label="ساعات العمل والملاحظات">
+    <section class="block info-box" aria-label="ساعات العمل والملاحظات">
       <div class="info-row">
         <span id="hoursLabel" class="info-label">ساعات العمل والرد على الزبائن:</span>
         <span id="hoursText" class="info-text">من 07:00 صباحاً إلى 07:00 مساءً (عدا يوم الجمعة)</span>
       </div>
       <div class="info-row">
         <span id="priceLabel" class="info-label">ملاحظة الأسعار:</span>
-        <span id="priceText" class="info-text">الأسعار متغيرة وغير ثابتة حسب السوق والوزن؛ يُرجى الاستفسار عبر واتساب.</span>
+        <span id="priceText" class="info-text">الأسعار حسب السوق والوزن؛ يُرجى الاستفسار والطلب عبر واتساب.</span>
       </div>
     </section>
 
     <section class="store-contact" aria-label="روابط التواصل">
       <a id="waLink" class="secondary" href="https://wa.me/963981404139" target="_blank" rel="noopener noreferrer">واتساب</a>
-      <a id="mapLink" href="https://maps.app.goo.gl/rSWD3p1drYUh2zWQ6?g_st=aw" target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
+      <a id="mapLink" href="https://maps.app.goo.gl/rSWd3p1drYUh2zWQ6?g_st=aw" target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
       <a id="fbLink" class="social" href="https://www.facebook.com/share/1L4gGQt1rM/" target="_blank" rel="noopener noreferrer">فيسبوك</a>
       <a id="igLink" class="social" href="https://www.instagram.com/barka99999" target="_blank" rel="noopener noreferrer">إنستغرام</a>
     </section>
   </main>
 
-  <footer><span id="footerText">البَركةُ للعِطَارةِ والأعشَابِ — الرقة</span></footer>
+  <footer><span id="footerText">البركة للعطارة والأعشاب — الرقة</span></footer>
 
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1_a7QwNoojcxTV-VvkzfMdHTyXxfZ4SoP6VxvR57Ct2k/export?format=csv";
     const WHATSAPP_NUMBER = "963981404139";
 
     const FALLBACK_PRODUCTS = [
-      { name:"بابونج", category:"الأعشاب", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"زعتر بري", category:"الأعشاب", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"قسط هندي", category:"الأعشاب", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"عرق السوس", category:"الأعشاب", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"كمون مطحون", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"فلفل أسود", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"كركم", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"بابريكا", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"قرفة عيدان", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"هيل حب", category:"التوابل والبهارات", price:"", weight:"50 غ", status:"متوفر" },
-      { name:"بهارات مشكلة", category:"التوابل والبهارات", price:"", weight:"100 غ", status:"متوفر" },
-      { name:"زيت عفريني", category:"الزيوت الطبيعية", price:"", weight:"1 لتر", status:"متوفر" },
-      { name:"زيت اللوز الحلو", category:"الزيوت الطبيعية", price:"", weight:"100 مل", status:"متوفر" },
-      { name:"زيت اللوز المر", category:"الزيوت الطبيعية", price:"", weight:"100 مل", status:"متوفر" },
-      { name:"زيت الخروع", category:"الزيوت الطبيعية", price:"", weight:"100 مل", status:"متوفر" },
-      { name:"عسل طبيعي", category:"العسل والدبس", price:"", weight:"1 كغ", status:"متوفر" },
-      { name:"دبس خرنوب", category:"العسل والدبس", price:"", weight:"500 غ", status:"متوفر" },
-      { name:"دبس رمان", category:"العسل والدبس", price:"", weight:"500 مل", status:"متوفر" },
-      { name:"جوز بلدي", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
-      { name:"جوز أمريكي", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
-      { name:"فستق حلبي", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
-      { name:"لوز", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
-      { name:"كاجو", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
-      { name:"صنوبر", category:"المكسرات والبذور", price:"", weight:"250 غ", status:"متوفر" },
-      { name:"فستق بلدي", category:"المكسرات والبذور", price:"", weight:"500 غ", status:"متوفر" },
-      { name:"بزر الكتان", category:"المكسرات والبذور", price:"", weight:"250 غ", status:"متوفر" },
-      { name:"خلطة سمن ومقويات", category:"الخلطات", price:"", weight:"500 غ", status:"متوفر" },
-      { name:"صابون غار", category:"المستحضرات والصابون", price:"", weight:"قطعة", status:"متوفر" },
-      { name:"صابون زيت الزيتون", category:"المستحضرات والصابون", price:"", weight:"قطعة", status:"متوفر" }
+      { name:"بابونج", category:"أعشاب طبيعية", weight:"100 غ", status:"متوفر" },
+      { name:"زعتر بري", category:"أعشاب طبيعية", weight:"100 غ", status:"متوفر" },
+      { name:"قسط هندي", category:"أعشاب طبيعية", weight:"100 غ", status:"متوفر" },
+      { name:"عرق السوس", category:"أعشاب طبيعية", weight:"100 غ", status:"متوفر" },
+      { name:"كمون مطحون", category:"توابل وبهارات", weight:"100 غ", status:"متوفر" },
+      { name:"فلفل أسود", category:"توابل وبهارات", weight:"100 غ", status:"متوفر" },
+      { name:"كركم", category:"توابل وبهارات", weight:"100 غ", status:"متوفر" },
+      { name:"بابريكا", category:"توابل وبهارات", weight:"100 غ", status:"متوفر" },
+      { name:"قرفة عيدان", category:"توابل وبهارات", weight:"100 غ", status:"متوفر" },
+      { name:"هيل حب", category:"توابل وبهارات", weight:"50 غ", status:"متوفر" },
+      { name:"بهارات مشكلة", category:"توابل وبهارات", weight:"100 غ", status:"متوفر" },
+      { name:"زيت عفريني", category:"زيوت طبيعية", weight:"1 لتر", status:"متوفر" },
+      { name:"زيت اللوز الحلو", category:"زيوت طبيعية", weight:"100 مل", status:"متوفر" },
+      { name:"زيت اللوز المر", category:"زيوت طبيعية", weight:"100 مل", status:"متوفر" },
+      { name:"زيت الخروع", category:"زيوت طبيعية", weight:"100 مل", status:"متوفر" },
+      { name:"عسل طبيعي", category:"عسل وتمور ودبس", weight:"1 كغ", status:"متوفر" },
+      { name:"دبس خرنوب", category:"عسل وتمور ودبس", weight:"500 غ", status:"متوفر" },
+      { name:"دبس رمان", category:"عسل وتمور ودبس", weight:"500 مل", status:"متوفر" },
+      { name:"جوز بلدي", category:"مكسرات", weight:"500 غ", status:"متوفر" },
+      { name:"جوز أمريكي", category:"مكسرات", weight:"500 غ", status:"متوفر" },
+      { name:"فستق حلبي", category:"مكسرات", weight:"500 غ", status:"متوفر" },
+      { name:"لوز", category:"مكسرات", weight:"500 غ", status:"متوفر" },
+      { name:"كاجو", category:"مكسرات", weight:"500 غ", status:"متوفر" },
+      { name:"صنوبر", category:"مكسرات", weight:"250 غ", status:"متوفر" },
+      { name:"فستق بلدي", category:"مكسرات", weight:"500 غ", status:"متوفر" },
+      { name:"بزر الكتان", category:"بذور وحبوب", weight:"250 غ", status:"متوفر" },
+      { name:"خلطة سمن ومقويات", category:"خلطات جاهزة", weight:"500 غ", status:"متوفر" },
+      { name:"صابون غار", category:"عناية ومستحضرات", weight:"قطعة", status:"متوفر" },
+      { name:"صابون زيت الزيتون", category:"عناية ومستحضرات", weight:"قطعة", status:"متوفر" }
     ];
 
+    const CATEGORY_TRANSLATIONS = {
+      "أعشاب طبيعية": {
+        en:"Natural Herbs", kmr:"Giyayên Xwezayî", ckb:"گیای سروشتی", tr:"Doğal Otlar", fa:"گیاهان طبیعی",
+        fr:"Herbes naturelles", es:"Hierbas naturales", hy:"Բնական խոտաբույսեր", syc:"ܥܶܣܒܶܐ ܟܝܳܢܳܝܶܐ", zgh:"ⵉⵖⴰⵙⵏ ⵉⴳⴰⵎⴰⵏⵏ"
+      },
+      "توابل وبهارات": {
+        en:"Spices & Seasonings", kmr:"Bîber û Beharat", ckb:"بەهارات و ئادەویە", tr:"Baharatlar", fa:"ادویه‌جات",
+        fr:"Épices", es:"Especias", hy:"Համեմունքներ", syc:"ܒܗܳܪܳܬ݂ܳܐ", zgh:"ⵉⵙⵓⴼⴰⵔ"
+      },
+      "بذور وحبوب": {
+        en:"Seeds & Grains", kmr:"Tov û Genim", ckb:"تۆو و دانەوێڵە", tr:"Tohumlar ve Tahıllar", fa:"دانه‌ها و حبوبات",
+        fr:"Graines & Céréales", es:"Semillas y granos", hy:"Սերմեր և հատիկներ", syc:"ܙܰܪܥܶܐ", zgh:"ⵉⴼⵙⴽⴰⵏ"
+      },
+      "عسل وتمور ودبس": {
+        en:"Honey, Dates & Molasses", kmr:"Hingivîn, Xurme û Dimis", ckb:"هەنگوین و خورما و دۆشاوی", tr:"Bal, Hurma ve Pekmez", fa:"عسل، خرما و شیره",
+        fr:"Miel, Dattes & Mélasse", es:"Miel, Dátiles y Melaza", hy:"Մեղր, արմավ և մաթ", syc:"ܕܶܒܫܳܐ", zgh:"ⵜⴰⵎⵎⵏⵜ"
+      },
+      "مكسرات": {
+        en:"Nuts", kmr:"Gwîz û Çerez", ckb:"چەرەسات", tr:"Kuruyemiş", fa:"آجیل و مغزها",
+        fr:"Fruits secs", es:"Frutos secos", hy:"Ընդեղեն", syc:"ܦܶܐܪܶܐ ܝܰܒܺܝܫܶܐ", zgh:"ⵉⴳⵓⵎⵎⴰ ⵉⵇⵇⵓⵔⵏ"
+      },
+      "زيوت طبيعية": {
+        en:"Natural Oils", kmr:"Rûnên Xwezayî", ckb:"ڕۆنی سروشتی", tr:"Doğal Yağlar", fa:"روغن‌های طبیعی",
+        fr:"Huiles naturelles", es:"Aceites naturales", hy:"Բնական յուղեր", syc:"ܡܶܫܚܶܐ", zgh:"ⵣⵣⵉⵜ ⵜⴰⴳⴰⵎⴰⵏⵜ"
+      },
+      "خلطات جاهزة": {
+        en:"Ready Blends", kmr:"Têkeliyên Amade", ckb:"تێکەڵەی ئامادە", tr:"Hazır Karışımlar", fa:"ترکیبات آماده",
+        fr:"Mélanges prêts", es:"Mezclas listas", hy:"Պատրաստի խառնուրդներ", syc:"ܚܰܠܺܝܛܶܐ", zgh:"ⵉⵙⵎⴰⵍⵏ"
+      },
+      "عناية ومستحضرات": {
+        en:"Care & Cosmetics", kmr:"Lênêrîn û Berhem", ckb:"چاودێری و بەرهەمەکان", tr:"Bakım ve Ürünler", fa:"مراقبت و محصولات",
+        fr:"Soins & Produits", es:"Cuidado y productos", hy:"Խնամք և միջոցներ", syc:"ܢܳܛܽܘܪܽܘܬ݂ܳܐ", zgh:"ⴰⵙⴳⴰⴷ"
+      }
+    };
+
     const I18N = {
-      ar: { dir:"rtl", title:"البَركةُ للعِطَارةِ والأعشَابِ", tagline:"الْبَرَكَةُ خَيْرٌ يَمْلَأُ بَيْتَكَ", address:"الرقة — دوار الدلة، شارع القطار، بناية العطيش", catHeading:"أقسام المتجر", searchHeading:"البحث", expandAll:"فتح الكل", collapseAll:"طي الكل", clearBtn:"مسح", searchPlaceholder:"ابحث عن منتج...", allCats:"كل الأقسام", askPrice:"حسب السوق / واتساب", hoursLabel:"ساعات العمل والرد على الزبائن:", hoursText:"من 07:00 صباحاً إلى 07:00 مساءً (عدا يوم الجمعة)", priceLabel:"ملاحظة الأسعار:", priceText:"الأسعار متغيرة وغير ثابتة حسب السوق والوزن؛ يُرجى الاستفسار عبر واتساب.", wa:"واتساب", map:"موقعنا على الخريطة", fb:"فيسبوك", ig:"إنستغرام", footer:"البَركةُ للعِطَارةِ والأعشَابِ — الرقة", noResults:"لا توجد منتجات مطابقة.", itemsLabel:"صنف", resultsPrefix:"النتائج:", loadedFromSheet:"تم التحميل من الشيت", loadError:"تعذر جلب الشيت (يتم عرض القائمة الاحتياطية)" },
-      en: { dir:"ltr", title:"Al-Baraka Herbs & Spices", tagline:"Blessings that fill your home", address:"Raqqa — Dallah Roundabout, Train St, Al-Atish Bldg", catHeading:"Store Categories", searchHeading:"Search", expandAll:"Expand all", collapseAll:"Collapse all", clearBtn:"Clear", searchPlaceholder:"Search product...", allCats:"All categories", askPrice:"Ask on WhatsApp", hoursLabel:"Hours & Customer Support:", hoursText:"07:00 AM – 07:00 PM (Except Friday)", priceLabel:"Pricing Note:", priceText:"Prices vary and are not fixed depending on market and weight; ask on WhatsApp.", wa:"WhatsApp", map:"Location on Map", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka Herbs & Spices — Raqqa", noResults:"No matching products.", itemsLabel:"items", resultsPrefix:"Results:", loadedFromSheet:"Loaded from Sheet", loadError:"Sheet fetch failed (showing fallback list)" },
-      kmr: { dir:"ltr", title:"Al-Baraka — Şînahî û Bîber", tagline:"Bereketa ku mala te tijî dike", address:"Reqa — Çerxerêya Dellê, Kolana Qîtarê", catHeading:"Beşên Dikanê", searchHeading:"Lêgerîn", expandAll:"Hemû vekin", collapseAll:"Hemû bigirin", clearBtn:"Paqij bike", searchPlaceholder:"Lêgerîn...", allCats:"Hemû beş", askPrice:"Li ser WhatsApp bipirsin", hoursLabel:"Demên Xebatê û Bersivê:", hoursText:"07:00 – 19:00 (Ji bilî roja Înê)", priceLabel:"Nîşeya Bihayan:", priceText:"Biha ne sabît in û li gorî bazarê diguherin; li ser WhatsApp bipirsin.", wa:"WhatsApp", map:"Nexşe", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Reqa", noResults:"Berhem nehatin dîtin.", itemsLabel:"berhem", resultsPrefix:"Encam:", loadedFromSheet:"Ji Sheet hate barkirin", loadError:"Barkirina Sheet bi ser neket (lîsteya yedek tê nîşandan)" },
-      ckb: { dir:"rtl", title:"ئەلبەرەکە — گیا و بەهارات", tagline:"بەرەکەتێک کە ماڵەکەت پڕ دەکات", address:"ڕەققە — چوارڕێیانی دەللە، شەقامی شەمەندەفەر", catHeading:"بەشەکانی فرۆشگا", searchHeading:"گەڕان", expandAll:"کردنەوەی هەمووی", collapseAll:"داخستنی هەمووی", clearBtn:"سڕینەوە", searchPlaceholder:"گەڕان...", allCats:"هەموو بەشەکان", askPrice:"لە واتساپ بپرسن", hoursLabel:"کاتەکانی کارکردن و وەڵامدانەوە:", hoursText:"07:00 بەیانی – 07:00 ئێوارە (جگە لە ڕۆژی هەینی)", priceLabel:"تێبینی نرخ:", priceText:"نرخەکان جێگیر نین و بەپێی بازاڕ دەگۆڕێن؛ لە واتساپ بپرسن.", wa:"WhatsApp", map:"نەخشە", fb:"Facebook", ig:"Instagram", footer:"ئەلبەرەکە — ڕەققە", noResults:"هیچ بەرهەمێک نەدۆزرایەوە.", itemsLabel:"بابەت", resultsPrefix:"ئەنجام:", loadedFromSheet:"لە شیتەوە بارکرا", loadError:"هێنانی شیت سەرکەوتوو نەبوو (لیستی یەدەگ پیشان دەدرێت)" },
-      tr: { dir:"ltr", title:"Al-Baraka Aktar ve Baharat", tagline:"Evinizi dolduran bereket", address:"Rakka — Dallah Kavşağı, Tren Cad.", catHeading:"Mağaza Bölümleri", searchHeading:"Arama", expandAll:"Tümünü aç", collapseAll:"Tümünü kapat", clearBtn:"Temizle", searchPlaceholder:"Ürün ara...", allCats:"Tüm bölümler", askPrice:"WhatsApp'tan sorunuz", hoursLabel:"Çalışma ve Destek Saatleri:", hoursText:"07:00 – 19:00 (Cuma hariç)", priceLabel:"Fiyat Notu:", priceText:"Fiyatlar sabit değildir ve piyasa/ağırlığa göre değişir; WhatsApp'tan sorunuz.", wa:"WhatsApp", map:"Harita", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Rakka", noResults:"Ürün bulunamadı.", itemsLabel:"ürün", resultsPrefix:"Sonuç:", loadedFromSheet:"Sheet'ten yüklendi", loadError:"Sheet alınamadı (yedek liste gösteriliyor)" },
-      fa: { dir:"rtl", title:"البرکه — عطاری و گیاهان دارویی", tagline:"برکتی که خانه‌تان را پر می‌کند", address:"رقه — میدان دله، خیابان قطار", catHeading:"بخش‌های فروشگاه", searchHeading:"جستجو", expandAll:"باز کردن همه", collapseAll:"بستن همه", clearBtn:"پاک کردن", searchPlaceholder:"جستجو...", allCats:"همه بخش‌ها", askPrice:"در واتساپ بپرسید", hoursLabel:"ساعات کاری و پاسخ‌گویی:", hoursText:"۰۷:۰۰ صبح تا ۱۹:۰۰ عصر (به‌جز روز جمعه)", priceLabel:"توضیح قیمت:", priceText:"قیمت‌ها ثابت نیست و بر اساس بازار و وزن تغییر می‌کند؛ در واتساپ بپرسید.", wa:"واتساپ", map:"نقشه", fb:"فیسبوک", ig:"اینستاگرام", footer:"البرکه — رقه", noResults:"محصولی یافت نشد.", itemsLabel:"مورد", resultsPrefix:"نتیجه:", loadedFromSheet:"از شیت بارگذاری شد", loadError:"دریافت شیت ناموفق بود (نمایش فهرست پشتیبان)" },
-      fr: { dir:"ltr", title:"Al-Baraka Herbes & Épices", tagline:"Une bénédiction qui remplit votre maison", address:"Raqqa — Rond-point Dallah", catHeading:"Catégories", searchHeading:"Recherche", expandAll:"Tout ouvrir", collapseAll:"Tout fermer", clearBtn:"Effacer", searchPlaceholder:"Rechercher...", allCats:"Toutes les catégories", askPrice:"Sur WhatsApp", hoursLabel:"Horaires et support :", hoursText:"07h00 – 19h00 (Sauf le vendredi)", priceLabel:"Prix :", priceText:"Prix variables selon le marché et le poids ; demandez sur WhatsApp.", wa:"WhatsApp", map:"Carte", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa", noResults:"Aucun produit.", itemsLabel:"articles", resultsPrefix:"Résultats :", loadedFromSheet:"Chargé depuis Sheet", loadError:"Échec du chargement Sheet (liste de secours)" },
-      es: { dir:"ltr", title:"Al-Baraka Hierbas y Especias", tagline:"Bendición que llena tu hogar", address:"Raqqa — Rotonda Dallah", catHeading:"Categorías", searchHeading:"Buscar", expandAll:"Abrir todo", collapseAll:"Cerrar todo", clearBtn:"Limpiar", searchPlaceholder:"Buscar...", allCats:"Todas las categorías", askPrice:"Por WhatsApp", hoursLabel:"Horario y atención:", hoursText:"07:00 – 19:00 (Excepto viernes)", priceLabel:"Precios:", priceText:"Precios variables y no fijos según mercado y peso; consulta por WhatsApp.", wa:"WhatsApp", map:"Mapa", fb:"Facebook", ig:"Instagram", footer:"Al-Baraka — Raqqa", noResults:"Sin resultados.", itemsLabel:"artículos", resultsPrefix:"Resultados:", loadedFromSheet:"Cargado desde Sheet", loadError:"Error al cargar Sheet (mostrando respaldo)" },
-      hy: { dir:"ltr", title:"Ալ-Բարաքա — Խոտաբույսեր և համեմունքներ", tagline:"Օրհնություն, որը լցնում է ձեր տունը", address:"Ռաքքա — Դալլահի հրապարակ, Գնացքի փողոց, Ալ-Աթիշ շենք", catHeading:"Խանութի բաժիններ", searchHeading:"Որոնում", expandAll:"Բացել բոլորը", collapseAll:"Փակել բոլորը", clearBtn:"Մաքրել", searchPlaceholder:"Որոնել...", allCats:"Բոլոր բաժինները", askPrice:"Հարցրեք WhatsApp-ով", hoursLabel:"Աշխատանքային և աջակցության ժամեր.", hoursText:"07:00 – 19:00 (բացի ուրբաթ օրվանից)", priceLabel:"Գների նշում.", priceText:"Գները փոփոխական են և ֆիքսված չեն՝ կախված շուկայից և քաշից; հարցրեք WhatsApp-ով:", wa:"WhatsApp", map:"Տեղը քարտեզի վրա", fb:"Facebook", ig:"Instagram", footer:"Ալ-Բարաքա — Ռաքքա", noResults:"Ապրանքներ չեն գտնվել։", itemsLabel:"ապրանք", resultsPrefix:"Արդյունք՝", loadedFromSheet:"Բեռնվել է Sheet-ից", loadError:"Sheet-ի բեռնումը ձախողվեց (պահուստային ցուցակ)" },
-      syc: { dir:"rtl", title:"ܐܠܒܪܟܐ — ܥܣܒܐ ܘܒܣܡܢܐ", tagline:"ܒܘܪܟܬܐ ܕܡܠܝܐ ܠܒܝܬܟ", address:"ܪܩܐ — ܕܘܪܬܐ ܕܕܠܐ، ܫܘܩܐ ܕܩܛܪܐ، ܒܢܝܢܐ ܕܥܛܝܫ", catHeading:"ܦܣܘܩܐ ܕܚܢܘܬܐ", searchHeading:"ܒܨܝܐ", expandAll:"ܦܬܚ ܟܠ", collapseAll:"ܣܟܘܪ ܟܠ", clearBtn:"ܢܩܝ", searchPlaceholder:"ܒܨܝ...", allCats:"ܟܠܗܘܢ ܦܣܘܩܐ", askPrice:"ܒـ WhatsApp", hoursLabel:"ܫܥܬܐ ܕܦܘܠܚܢܐ ܘܦܘܢܝܐ:", hoursText:"07:00 – 19:00 (ܣܛܪ ܡܢ ܝܘܡܐ ܕܥܪܘܒܬܐ)", priceLabel:"ܢܛܝܪܘܬܐ ܕܛܝܡܐ:", priceText:"ܛܝܡܐ ܡܫܬܚܠܦܝܢ ܐܝܟ ܫܘܩܐ ܘܡܬܩܠܐ؛ ܫܐܠ ܒـ WhatsApp.", wa:"WhatsApp", map:"ܡܦܐ", fb:"Facebook", ig:"Instagram", footer:"ܐܠܒܪܟܐ — ܪܩܐ", noResults:"ܠܝܬ ܡܐܢܐ.", itemsLabel:"ܡܐܢܐ", resultsPrefix:"ܦܠܛܐ:", loadedFromSheet:"ܐܬܛܥܢ ܡܢ Sheet", loadError:"ܦܘܠܛܐ ܕ Sheet ܠܐ ܐܬܡܨܝ" },
-      zgh: { dir:"ltr", title:"ⵍⴱⴰⵔⴰⴽⴰ — ⵉⵖⴰⵡⴰⵙⵏ ⴷ ⵜⵉⵣⵉⵣⵡⵉⵏ", tagline:"ⵜⴰⴱⵔⴰⴽⵜ ⵉⵜⵜⴰⵏⵏⴰⵢⵏ ⵜⴰⴷⴷⴰⵔⵜ ⵏⵏⴽ", address:"ⴰⵔ-ⵔⴰⵇⵇⴰ — ⴰⵙⴰⵔⵓ ⵏ ⴷⴰⵍⵍⴰ, ⴰⴱⵔⵉⴷ ⵏ ⵜⵎⴰⵛⵉⵏⵜ, ⴰⵙⵉⵔⴰ ⵏ ⵍ-ⴰⵜⵉⵛ", catHeading:"ⵉⴳⵔⴰⵏ ⵏ ⵜⵃⴰⵏⵓⵜ", searchHeading:"ⴰⵔⵣⵣⵓ", expandAll:"ⵔⵣⵎ ⴰⴽⴽ", collapseAll:"ⵇⵇⵏ ⴰⴽⴽ", clearBtn:"ⵙⴼⴹ", searchPlaceholder:"ⵔⵣⵓ...", allCats:"ⵉⴳⵔⴰⵏ ⴰⴽⴽ", askPrice:"ⵙⵇⵙⴰ ⵖⴼ WhatsApp", hoursLabel:"ⵜⵉⵙⵔⴰⴳⵉⵏ ⵏ ⵜⵡⵓⵔⵉ ⴷ ⵓⵔⴰⵔ:", hoursText:"07:00 – 19:00 (ⴱⵍⴰ ⴰⵙⵙ ⵏ ⵓⵙⵉⵎⵡⴰⵙ)", priceLabel:"ⴰⵙⵖⵍ ⵏ ⵡⴰⵜⵉⴳⵏ:", priceText:"ⴰⵜⵉⴳⵏ ⴰⵔ ⵜⵜⴱⴷⴷⴰⵍⵏ ⵙ ⵓⴳⴰⴷⴰⵣ ⴷ ⵜⴰⵣⴰⵢⵜ؛ ⵙⵇⵙⴰ ⵖⴼ WhatsApp.", wa:"WhatsApp", map:"ⴰⴷⵖⴰⵔ ⵖⴼ ⵜⴽⴰⵕⴹⴰ", fb:"Facebook", ig:"Instagram", footer:"ⵍⴱⴰⵔⴰⴽⴰ — ⴰⵔ-ⵔⴰⵇⵇⴰ", noResults:"ⵓⵍⴰ ⵢⴰⵏ ⵓⴼⴰⵔⵉⵙ.", itemsLabel:"ⵉⴼⴰⵔⵉⵙⵏ", resultsPrefix:"ⵜⵉⵢⴰⴼⵓⵜⵉⵏ:", loadedFromSheet:"ⵉⵜⵜⵓⵣⵣⴰⵏ ⵙⴳ Sheet", loadError:"ⵓⵔ ⵉⴷⴷⵉ Sheet (ⵜⴰⵍⵖⴰ ⵜⴰⵎⴰⵔⴰⵢⵜ)" }
+      ar: { dir:"rtl", title:"البركة للعطارة والأعشاب", tagline:"البركة خيرٌ يملأ بيتك", address:"الرقة — دوار الدلة، شارع القطار، بناية العطيش",
+        catHeading:"أقسام المتجر", searchHeading:"البحث", expandAllBtn:"فتح الكل", collapseAllBtn:"طي الكل", clearBtn:"مسح",
+        searchPlaceholder:"ابحث عن منتج...", allCats:"كل الأقسام", itemsLabel:"صنف", resultsPrefix:"النتائج: ", noResults:"لا توجد منتجات مطابقة.",
+        hoursLabel:"ساعات العمل والرد على الزبائن:", hoursText:"من 07:00 صباحاً إلى 07:00 مساءً (عدا يوم الجمعة)",
+        priceLabel:"ملاحظة الأسعار:", priceText:"الأسعار حسب السوق والوزن؛ يُرجى الاستفسار والطلب عبر واتساب.",
+        askPrice:"حسب السوق / واتساب", orderBtn:"طلب عبر واتساب", available:"متوفر", unavailable:"غير متوفر",
+        loadedFromSheet:"تم التحديث من الجدول الحي", loadError:"تعذر جلب الشيت (يتم عرض القائمة الاحتياطية)",
+        waLink:"واتساب", mapLink:"موقعنا على الخريطة", fbLink:"فيسبوك", igLink:"إنستغرام", footerText:"البركة للعطارة والأعشاب — الرقة",
+        waGreeting:"مرحباً متجر البركة للعطارة والأعشاب، أود الطلب/الاستفسار:", waProduct:"المنتج", waCategory:"القسم", waWeight:"الوزن", waStatus:"الحالة", waPrice:"حسب السوق / واتساب" },
+      en: { dir:"ltr", title:"Al-Baraka Herbs & Spices", tagline:"Blessings that fill your home", address:"Raqqa — Dalla Roundabout, Train St., Al-Ataish Bldg.",
+        catHeading:"Store Categories", searchHeading:"Search", expandAllBtn:"Expand All", collapseAllBtn:"Collapse All", clearBtn:"Clear",
+        searchPlaceholder:"Search for a product...", allCats:"All Categories", itemsLabel:"items", resultsPrefix:"Results: ", noResults:"No matching products.",
+        hoursLabel:"Working Hours:", hoursText:"07:00 AM – 07:00 PM (Except Friday)",
+        priceLabel:"Pricing Note:", priceText:"Prices follow market & weight; order or ask on WhatsApp.",
+        askPrice:"Market / WhatsApp", orderBtn:"Order on WhatsApp", available:"Available", unavailable:"Unavailable",
+        loadedFromSheet:"Synced from live sheet", loadError:"Sheet unavailable (showing backup list)",
+        waLink:"WhatsApp", mapLink:"Map Location", fbLink:"Facebook", igLink:"Instagram", footerText:"Al-Baraka Herbs & Spices — Raqqa",
+        waGreeting:"Hello Al-Baraka Herbs & Spices, I would like to order/ask about:", waProduct:"Product", waCategory:"Category", waWeight:"Weight", waStatus:"Status", waPrice:"Market / WhatsApp" },
+      kmr: { dir:"ltr", title:"Al-Baraka — Şînahî û Bîber", tagline:"Bereketa ku mala te tije dike", address:"Reqa — Çerxerêya Dele, Kolana Qeterê, Avahiya Eteyş",
+        catHeading:"Beşên Dikanê", searchHeading:"Lêgerîn", expandAllBtn:"Hemûyan Veke", collapseAllBtn:"Hemûyan Bigire", clearBtn:"Paqij bike",
+        searchPlaceholder:"Li berhemekê bigere...", allCats:"Hemû Beş", itemsLabel:"berhem", resultsPrefix:"Encam: ", noResults:"Berhem nehatin dîtin.",
+        hoursLabel:"Demên Kar:", hoursText:"07:00 – 19:00 (Ji bilî Înê)",
+        priceLabel:"Têbînî:", priceText:"Li gorî bazar û giraniyê; li ser WhatsAppê bipirsin.",
+        askPrice:"Li gorî bazar / WhatsApp", orderBtn:"Bi WhatsAppê bixwaze", available:"Berdest e", unavailable:"Tune ye",
+        loadedFromSheet:"Ji tabloya zindî hat nûkirin", loadError:"Tablo nehat girtin (lîsteya yedek tê nîşandan)",
+        waLink:"WhatsApp", mapLink:"Cihê Nexşeyê", fbLink:"Facebook", igLink:"Instagram", footerText:"Al-Baraka — Reqa",
+        waGreeting:"Silav Al-Baraka, dixwazim daxwaz bikim:", waProduct:"Berhem", waCategory:"Beş", waWeight:"Giranî", waStatus:"Rewş", waPrice:"Li gorî bazar / WhatsApp" },
+      ckb: { dir:"rtl", title:"البركة — گیا و بەهارات", tagline:"بەرەکەتێک کە ماڵەکەت پڕ دەکات", address:"ڕەقە — گۆڕەپانی دەلە، شەقامی شەمەندەفەر، بینای عەتیش",
+        catHeading:"بەشەکانی دوکان", searchHeading:"گەڕان", expandAllBtn:"کردنەوەی هەمووی", collapseAllBtn:"داخستنی هەمووی", clearBtn:"سڕینەوە",
+        searchPlaceholder:"بگەڕێ بۆ بەرهەمێک...", allCats:"هەموو بەشەکان", itemsLabel:"بەرهەم", resultsPrefix:"ئەنجام: ", noResults:"هیچ بەرهەمێک نەدۆزرایەوە.",
+        hoursLabel:"کاتەکانی کار:", hoursText:"٠٧:٠٠ بەیانی تا ٠٧:٠٠ ئێوارە (جگە لە هەینی)",
+        priceLabel:"تێبینی نرخ:", priceText:"بەپێی بازاڕ و کێش؛ لە واتسئاپ پرسیار بکە.",
+        askPrice:"بەپێی بازاڕ / واتسئاپ", orderBtn:"داواکردن لە واتسئاپ", available:"بەردەستە", unavailable:"بەردەست نییە",
+        loadedFromSheet:"لە خشتەی زیندوو نوێکرایەوە", loadError:"خشتە نەکرایەوە (لیستی یەدەگ پیشان دەدرێت)",
+        waLink:"واتسئاپ", mapLink:"شوێن لە نەخشە", fbLink:"فەیسبووک", igLink:"ئینستاگرام", footerText:"البركة — ڕەقە",
+        waGreeting:"سڵاو البركة، دەمەوێت داوا بکەم:", waProduct:"بەرهەم", waCategory:"بەش", waWeight:"کێش", waStatus:"دۆخ", waPrice:"بەپێی بازاڕ / واتسئاپ" },
+      tr: { dir:"ltr", title:"Al-Baraka Aktar ve Baharat", tagline:"Evinizi dolduran bereket", address:"Rakka — Dalla Kavşağı, Tren Cad., Ataish Binasi",
+        catHeading:"Mağaza Kategorileri", searchHeading:"Ara", expandAllBtn:"Tümünü Aç", collapseAllBtn:"Tümünü Kapat", clearBtn:"Temizle",
+        searchPlaceholder:"Ürün ara...", allCats:"Tüm Kategoriler", itemsLabel:"ürün", resultsPrefix:"Sonuç: ", noResults:"Ürün bulunamadı.",
+        hoursLabel:"Çalışma Saatleri:", hoursText:"07:00 – 19:00 (Cuma hariç)",
+        priceLabel:"Fiyat Notu:", priceText:"Piyasa ve ağırlığa göredir; WhatsApp'tan sorun.",
+        askPrice:"Piyasa / WhatsApp", orderBtn:"WhatsApp'tan Sipariş", available:"Mevcut", unavailable:"Mevcut Değil",
+        loadedFromSheet:"Canlı tablodan güncellendi", loadError:"Tablo alınamadı (yedek liste gösteriliyor)",
+        waLink:"WhatsApp", mapLink:"Harita", fbLink:"Facebook", igLink:"Instagram", footerText:"Al-Baraka — Rakka",
+        waGreeting:"Merhaba Al-Baraka, sipariş vermek istiyorum:", waProduct:"Ürün", waCategory:"Kategori", waWeight:"Ağırlık", waStatus:"Durum", waPrice:"Piyasa / WhatsApp" },
+      fa: { dir:"rtl", title:"البرکه — عطاری و گیاهان دارویی", tagline:"برکتی که خانه‌تان را پر می‌کند", address:"رقه — میدان دله، خیابان قطار، ساختمان عطیش",
+        catHeading:"بخش‌های فروشگاه", searchHeading:"جستجو", expandAllBtn:"باز کردن همه", collapseAllBtn:"بستن همه", clearBtn:"پاک کردن",
+        searchPlaceholder:"جستجوی محصول...", allCats:"همه بخش‌ها", itemsLabel:"قلم", resultsPrefix:"نتایج: ", noResults:"محصولی یافت نشد.",
+        hoursLabel:"ساعات کاری:", hoursText:"۰۷:۰۰ تا ۱۹:۰۰ (به جز جمعه)",
+        priceLabel:"نکته قیمت:", priceText:"بر اساس بازار و وزن؛ از واتساپ استعلام بگیرید.",
+        askPrice:"طبق بازار / واتساپ", orderBtn:"سفارش در واتساپ", available:"موجود", unavailable:"ناموجود",
+        loadedFromSheet:"به‌روزرسانی از جدول زنده", loadError:"عدم دسترسی به جدول (نمایش فهرست پشتیبان)",
+        waLink:"واتساپ", mapLink:"موقعیت روی نقشه", fbLink:"فیسبوک", igLink:"اینستاگرام", footerText:"البرکه — رقه",
+        waGreeting:"سلام البرکه، قصد سفارش دارم:", waProduct:"محصول", waCategory:"بخش", waWeight:"وزن", waStatus:"وضعیت", waPrice:"طبق بازار / واتساپ" },
+      fr: { dir:"ltr", title:"Al-Baraka Herbes & Épices", tagline:"Une bénédiction qui remplit votre maison", address:"Raqqa — Rond-point Dalla, Rue de la Gare, Imm. Al-Ataish",
+        catHeading:"Catégories", searchHeading:"Recherche", expandAllBtn:"Tout ouvrir", collapseAllBtn:"Tout réduire", clearBtn:"Effacer",
+        searchPlaceholder:"Rechercher un produit...", allCats:"Toutes les catégories", itemsLabel:"articles", resultsPrefix:"Résultats : ", noResults:"Aucun produit trouvé.",
+        hoursLabel:"Horaires :", hoursText:"07h00 – 19h00 (Sauf vendredi)",
+        priceLabel:"Note :", priceText:"Selon marché et poids ; commander sur WhatsApp.",
+        askPrice:"Marché / WhatsApp", orderBtn:"Commander sur WhatsApp", available:"Disponible", unavailable:"Indisponible",
+        loadedFromSheet:"Synchronisé depuis la feuille", loadError:"Feuille indisponible (liste de secours)",
+        waLink:"WhatsApp", mapLink:"Carte", fbLink:"Facebook", igLink:"Instagram", footerText:"Al-Baraka — Raqqa",
+        waGreeting:"Bonjour Al-Baraka, je souhaite commander :", waProduct:"Produit", waCategory:"Catégorie", waWeight:"Poids", waStatus:"Statut", waPrice:"Marché / WhatsApp" },
+      es: { dir:"ltr", title:"Al-Baraka Hierbas y Especias", tagline:"Bendición que llena tu hogar", address:"Raqqa — Rotonda Dalla, Calle del Tren, Edif. Al-Ataish",
+        catHeading:"Categorías", searchHeading:"Buscar", expandAllBtn:"Abrir todo", collapseAllBtn:"Cerrar todo", clearBtn:"Limpiar",
+        searchPlaceholder:"Buscar producto...", allCats:"Todas las categorías", itemsLabel:"artículos", resultsPrefix:"Resultados: ", noResults:"Sin resultados.",
+        hoursLabel:"Horario:", hoursText:"07:00 – 19:00 (Excepto viernes)",
+        priceLabel:"Nota:", priceText:"Según mercado y peso; consulta por WhatsApp.",
+        askPrice:"Mercado / WhatsApp", orderBtn:"Pedir por WhatsApp", available:"Disponible", unavailable:"No disponible",
+        loadedFromSheet:"Actualizado desde la hoja", loadError:"Hoja no disponible (lista de respaldo)",
+        waLink:"WhatsApp", mapLink:"Mapa", fbLink:"Facebook", igLink:"Instagram", footerText:"Al-Baraka — Raqqa",
+        waGreeting:"Hola Al-Baraka, quisiera pedir:", waProduct:"Producto", waCategory:"Categoría", waWeight:"Peso", waStatus:"Estado", waPrice:"Mercado / WhatsApp" },
+      hy: { dir:"ltr", title:"Ալ-Բարաքա — Խոտաբույսեր և համեմունքներ", tagline:"Օրհնություն, որը լցնում է ձեր տունը", address:"Ռաքքա — Դալլայի հրապարակ, Գնացքի փողոց, Ալ-Աթիշ շենք",
+        catHeading:"Բաժիններ", searchHeading:"Որոնում", expandAllBtn:"Բացել բոլորը", collapseAllBtn:"Փակել բոլորը", clearBtn:"Մաքրել",
+        searchPlaceholder:"Որոնել ապրանք...", allCats:"Բոլոր բաժինները", itemsLabel:"ապրանք", resultsPrefix:"Արդյունք՝ ", noResults:"Ապրանքներ չեն գտնվել։",
+        hoursLabel:"Աշխատանքային ժամեր՝", hoursText:"07:00 – 19:00 (Բացի ուրբաթից)",
+        priceLabel:"Նշում՝", priceText:"Ըստ շուկայի և քաշի, պատվիրեք WhatsApp-ով։",
+        askPrice:"Ըստ շուկայի / WhatsApp", orderBtn:"Պատվիրել WhatsApp-ով", available:"Առկա է", unavailable:"Առկա չէ",
+        loadedFromSheet:"Թարմացվել է աղյուսակից", loadError:"Աղյուսակը հասանելի չէ (պահուստային ցուցակ)",
+        waLink:"WhatsApp", mapLink:"Քարտեզ", fbLink:"Facebook", igLink:"Instagram", footerText:"Ալ-Բարաքա — Ռաքքա",
+        waGreeting:"Բարև Ալ-Բարաքա, ցանկանում եմ պատվիրել՝", waProduct:"Ապրանք", waCategory:"Բաժին", waWeight:"Քաշ", waStatus:"Կարգավիճակ", waPrice:"Ըստ շուկայի / WhatsApp" },
+      syc: { dir:"rtl", title:"ܐܠܒܪܟܗ — ܥܣܒܐ ܘܒܗܪܬܐ", tagline:"ܒܘܪܟܬܐ ܕܡܠܝܐ ܒܝܬܟ", address:"ܪܩܗ — ܕܘܪ ܐܠܕܠܗ",
+        catHeading:"ܡܢܘܬܐ ܕܚܢܘܬܐ", searchHeading:"ܒܨܝܐ", expandAllBtn:"ܦܬܚ ܟܠ", collapseAllBtn:"ܣܟܘܪ ܟܠ", clearBtn:"ܥܛܝ",
+        searchPlaceholder:"ܒܨܝ ܥܠ ܦܐܪܐ...", allCats:"ܟܠ ܡܢܘܬܐ", itemsLabel:"ܦܐܪܐ", resultsPrefix:"ܦܠܛܐ: ", noResults:"ܠܝܬ ܦܐܪܐ.",
+        hoursLabel:"ܫܥܐ ܕܦܘܠܚܢܐ:", hoursText:"07:00 – 19:00",
+        priceLabel:"ܗܦܟܬܐ:", priceText:"ܐܝܟ ܫܘܩܐ ܘܡܬܩܠܐ؛ ܒܘܛܣܐܦ.",
+        askPrice:"ܐܝܟ ܫܘܩܐ / ܘܛܣܐܦ", orderBtn:"ܛܠܒ ܒܘܛܣܐܦ", available:"ܐܝܬ", unavailable:"ܠܝܬ",
+        loadedFromSheet:"ܡܬܚܕܬ ܡܢ ܓܕܘܠܐ", loadError:"ܠܐ ܐܬܡܨܝ (ܪܫܝܡܐ ܚܠܦܝܐ)",
+        waLink:"ܘܛܣܐܦ", mapLink:"ܐܬܪܐ", fbLink:"ܦܝܣܒܘܟ", igLink:"ܐܢܣܛܓܪܡ", footerText:"ܐܠܒܪܟܗ — ܪܩܗ",
+        waGreeting:"ܫܠܡܐ ܐܠܒܪܟܗ:", waProduct:"ܦܐܪܐ", waCategory:"ܡܢܘܬܐ", waWeight:"ܡܬܩܠܐ", waStatus:"ܐܝܟܢܝܘܬܐ", waPrice:"ܐܝܟ ܫܘܩܐ / ܘܛܣܐܦ" },
+      zgh: { dir:"ltr", title:"ⴰⵍ-ⴱⴰⵔⴰⴽⴰ — ⵉⵖⴰⵙⵏ ⴷ ⵉⵙⵓⴼⴰⵔ", tagline:"ⵍⴱⴰⵔⴰⴽⴰ ⵉⵜⵜⴰⴹⴼⵏ ⵜⴰⴷⴷⴰⵔⵜ ⵏⵏⴽ", address:"ⵔⴰⵇⵇⴰ — ⴷⴰⵍⵍⴰ",
+        catHeading:"ⵜⴰⴳⴳⴰⵢⵉⵏ", searchHeading:"ⴰⵔⵣⵣⵓ", expandAllBtn:"ⵔⵣⵎ ⴰⴽⴽ", collapseAllBtn:"ⵇⵇⵏ ⴰⴽⴽ", clearBtn:"ⵙⵙⴼⴹ",
+        searchPlaceholder:"ⵔⵣⵓ ⴼ ⵓⴼⴰⵔⵉⵙ...", allCats:"ⴰⴽⴽ ⵜⴰⴳⴳⴰⵢⵉⵏ", itemsLabel:"ⵉⴼⴰⵔⵉⵙⵏ", resultsPrefix:"ⵜⵉⵢⴰⴼⵓⵜⵉⵏ: ", noResults:"ⵓⵍⴰⵛ ⵉⴼⴰⵔⵉⵙⵏ.",
+        hoursLabel:"ⵜⵉⵙⵔⴰⴳⵉⵏ:", hoursText:"07:00 – 19:00",
+        priceLabel:"ⴰⵣⵎⵎⴻⵎ:", priceText:"ⵙ ⵓⴳⴰⴷⴰⵣ ⴷ ⵜⴰⵥⴰⵢⵜ؛ WhatsApp.",
+        askPrice:"ⴰⴳⴰⴷⴰⵣ / WhatsApp", orderBtn:"ⴰⴹⴼ ⵙ WhatsApp", available:"ⵉⵍⵍⴰ", unavailable:"ⵓⵔ ⵉⵍⵍⵉ",
+        loadedFromSheet:"ⵉⵜⵜⵓⵙⵖⴰⵡⵙ ⵙⴳ ⵜⴼⵍⵡⵉⵜ", loadError:"ⵓⵔ ⵉⵜⵜⵢⴰⵎⴰⵥ (ⵜⴰⵍⵖⴰ ⵏ ⵓⵙⵖⴰⵡⵙ)",
+        waLink:"WhatsApp", mapLink:"ⵜⴰⴽⴰⵕⴹⴰ", fbLink:"Facebook", igLink:"Instagram", footerText:"ⴰⵍ-ⴱⴰⵔⴰⴽⴰ — ⵔⴰⵇⵇⴰ",
+        waGreeting:"ⴰⵣⵓⵍ ⴰⵍ-ⴱⴰⵔⴰⴽⴰ:", waProduct:"ⴰⴼⴰⵔⵉⵙ", waCategory:"ⵜⴰⴳⴳⴰⵢⵜ", waWeight:"ⵜⴰⵥⴰⵢⵜ", waStatus:"ⴰⴷⴷⴰⴷ", waPrice:"ⴰⴳⴰⴷⴰⵣ / WhatsApp" }
     };
 
     const langSelect = document.getElementById("langSelect");
@@ -207,8 +331,38 @@
     let allProducts = [];
     let categories = [];
     const openState = new Map();
+    const cardMap = new Map();
 
     function normText(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+
+    function translateCategory(cat) {
+      const clean = normText(cat);
+      if (!clean || currentLang === "ar") return clean;
+      const entry = CATEGORY_TRANSLATIONS[clean];
+      return (entry && entry[currentLang]) ? entry[currentLang] : clean;
+    }
+
+    function translateStatus(status) {
+      const s = normText(status);
+      const t = I18N[currentLang] || I18N.ar;
+      if (!s) return "";
+      if (/غير\s*متوفر|unavailable|out/i.test(s)) return t.unavailable;
+      if (/متوفر|available|in\s*stock/i.test(s)) return t.available;
+      return s;
+    }
+
+    function isUnavailable(status) {
+      return /غير\s*متوفر|unavailable|out/i.test(normText(status));
+    }
+
+    function translateWeight(weight) {
+      const w = normText(weight);
+      if (!w || currentLang === "ar") return w;
+      if (currentLang === "en" || currentLang === "fr" || currentLang === "es" || currentLang === "tr") {
+        return w.replace(/\bغ\b/g, "g").replace(/\bكغ\b/g, "kg").replace(/\bمل\b/g, "ml").replace(/\bلتر\b/g, "L").replace(/قطعة/g, "pc");
+      }
+      return w;
+    }
 
     function parseCSV(text) {
       const rows = [];
@@ -217,13 +371,16 @@
         const ch = text[i], next = text[i + 1];
         if (ch === '"') {
           if (inQuotes && next === '"') { cell += '"'; i++; } else { inQuotes = !inQuotes; }
-        } else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
-        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+        } else if (ch === ',' && !inQuotes) {
+          row.push(cell.trim()); cell = "";
+        } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
           if (ch === '\r' && next === '\n') i++;
           row.push(cell.trim()); cell = "";
           if (row.some(c => c !== "")) rows.push(row);
           row = [];
-        } else { cell += ch; }
+        } else {
+          cell += ch;
+        }
       }
       if (cell !== "" || row.length) {
         row.push(cell.trim());
@@ -235,20 +392,36 @@
     function dedupeProducts(items) {
       const seen = new Set();
       return items.filter(p => {
-        const key = `${p.category.toLowerCase()}|${p.name.toLowerCase()}|${p.weight.toLowerCase()}`;
+        const key = `${normText(p.category).toLowerCase()}|${normText(p.name).toLowerCase()}|${normText(p.weight).toLowerCase()}`;
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
       });
     }
 
+    function orderOnWhatsApp(prod) {
+      const t = I18N[currentLang] || I18N.ar;
+      const statusText = translateStatus(prod.status);
+      const weightText = translateWeight(prod.weight);
+      const catText = translateCategory(prod.category);
+      const lines = [
+        t.waGreeting,
+        `• ${t.waProduct}: ${prod.name}`,
+        catText ? `• ${t.waCategory}: ${catText}` : "",
+        weightText ? `• ${t.waWeight}: ${weightText}` : "",
+        statusText ? `• ${t.waStatus}: ${statusText}` : "",
+        `• ${t.waPrice}`
+      ].filter(Boolean);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
     function renderFilterOptions() {
       const t = I18N[currentLang] || I18N.ar;
       const sel = document.getElementById("catFilter");
       const current = normText(sel.value);
-      sel.innerHTML =
-        `<option value="">${t.allCats}</option>` +
-        categories.map(c => `<option value="${c}">${c}</option>`).join("");
+      sel.innerHTML = `<option value="">${t.allCats}</option>` +
+        categories.map(c => `<option value="${c.replace(/"/g, "&quot;")}">${translateCategory(c)}</option>`).join("");
       sel.value = categories.includes(current) ? current : "";
     }
 
@@ -260,10 +433,16 @@
       const selectedCat = normText(document.getElementById("catFilter").value);
       const isFiltering = Boolean(q || selectedCat);
 
-      const filtered = allProducts.filter(p =>
-        (!selectedCat || p.category === selectedCat) &&
-        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.weight.toLowerCase().includes(q))
-      );
+      const filtered = allProducts.filter(p => {
+        const matchCat = !selectedCat || p.category === selectedCat;
+        const catTrans = translateCategory(p.category).toLowerCase();
+        const matchQ = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          catTrans.includes(q) ||
+          p.weight.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
 
       const grouped = new Map();
       for (const p of filtered) {
@@ -273,41 +452,48 @@
       }
 
       if (!grouped.size) {
-        container.innerHTML = `<p style="color:var(--muted); margin:0;">${t.noResults}</p>`;
-        statusEl.textContent = `${t.resultsPrefix} 0`;
+        container.innerHTML = `<p style="color:var(--muted);margin:0;">${t.noResults}</p>`;
+        statusEl.textContent = `${t.resultsPrefix}0`;
         return;
       }
 
-      statusEl.textContent = isFiltering ? `${t.resultsPrefix} ${filtered.length} ${t.itemsLabel} (${grouped.size})` : "";
+      statusEl.textContent = isFiltering ? `${t.resultsPrefix}${filtered.length} ${t.itemsLabel} (${grouped.size})` : "";
+      cardMap.clear();
 
       const html = [];
       for (const [cat, items] of grouped.entries()) {
         const isOpen = forceOpen !== null ? forceOpen : (isFiltering ? true : Boolean(openState.get(cat)));
         openState.set(cat, isOpen);
 
-        const cards = items.map(p => {
-          const priceNum = parseFloat(String(p.price).replace(/[^\d.]/g, ""));
-          const priceDisplay = (!priceNum || priceNum === 0) ? t.askPrice : p.price;
+        const cards = items.map((p, i) => {
+          const key = `${cat}__${i}`;
+          cardMap.set(key, p);
+          const statusLabel = translateStatus(p.status);
+          const outClass = isUnavailable(p.status) ? " out" : "";
+          const weightLabel = translateWeight(p.weight);
+          const catLabel = translateCategory(p.category);
+
           return `
             <article class="prod-card">
               <div class="prod-top">
-                <span class="prod-cat">${p.category}</span>
-                ${p.status ? `<span class="prod-status">${p.status}</span>` : ""}
+                <span class="prod-cat">${catLabel}</span>
+                ${statusLabel ? `<span class="prod-status${outClass}">${statusLabel}</span>` : ""}
               </div>
               <h3 class="prod-name">${p.name}</h3>
               <div class="prod-meta">
-                <span class="prod-price">${priceDisplay}</span>
-                ${p.weight ? `<span>${p.weight}</span>` : ""}
+                <span class="prod-price">${t.askPrice}</span>
+                ${weightLabel ? `<span>${weightLabel}</span>` : ""}
               </div>
+              <button type="button" class="order-wa-btn" data-key="${key.replace(/"/g, "&quot;")}">${t.orderBtn}</button>
             </article>
           `;
         }).join("");
 
         html.push(`
-          <details class="cat-acc" data-cat="${cat}" ${isOpen ? "open" : ""}>
+          <details class="cat-acc" data-cat="${cat.replace(/"/g, "&quot;")}" ${isOpen ? "open" : ""}>
             <summary class="cat-summary">
               <span class="cat-left">
-                <span>${cat}</span>
+                <span>${translateCategory(cat)}</span>
                 <span class="cat-count">${items.length} ${t.itemsLabel}</span>
               </span>
               <span class="cat-arrow" aria-hidden="true">▾</span>
@@ -323,10 +509,21 @@
       container.querySelectorAll("details.cat-acc").forEach(el => {
         el.addEventListener("toggle", () => openState.set(el.dataset.cat, el.open));
       });
+      container.querySelectorAll(".order-wa-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const prod = cardMap.get(btn.dataset.key);
+          if (prod) orderOnWhatsApp(prod);
+        });
+      });
     }
 
     function setProducts(items) {
-      allProducts = dedupeProducts(items);
+      allProducts = dedupeProducts(items).map(p => ({
+        name: normText(p.name),
+        category: normText(p.category),
+        weight: normText(p.weight),
+        status: normText(p.status)
+      })).filter(p => p.name);
       categories = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
       renderFilterOptions();
       renderAccordion(false);
@@ -336,7 +533,6 @@
       setProducts(FALLBACK_PRODUCTS);
       const statusEl = document.getElementById("searchStatus");
       const t = I18N[currentLang] || I18N.ar;
-
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 12000);
       try {
@@ -347,66 +543,59 @@
           return;
         }
         const rows = parseCSV(await res.text());
-        if (rows.length <= 1) {
-          statusEl.textContent = `${t.loadError} (Empty)`;
-          return;
-        }
+        if (rows.length <= 1) return;
         const headers = rows[0].map(h => normText(h));
         const idxName = headers.indexOf("الاسم") >= 0 ? headers.indexOf("الاسم") : 0;
         const idxCat = headers.indexOf("القسم") >= 0 ? headers.indexOf("القسم") : 1;
-        const idxPrice = headers.indexOf("السعر") >= 0 ? headers.indexOf("السعر") : 2;
         const idxWeight = headers.indexOf("الوزن") >= 0 ? headers.indexOf("الوزن") : 3;
         const idxStatus = headers.indexOf("الحالة") >= 0 ? headers.indexOf("الحالة") : 4;
-
         const parsed = rows.slice(1).map(r => ({
-          name: normText(r[idxName]),
-          category: normText(r[idxCat]),
-          price: normText(r[idxPrice]),
-          weight: normText(r[idxWeight]),
-          status: normText(r[idxStatus])
+          name: r[idxName] || "",
+          category: r[idxCat] || "",
+          weight: r[idxWeight] || "",
+          status: r[idxStatus] || ""
         })).filter(p => p.name);
-
         if (parsed.length) {
           setProducts(parsed);
-          statusEl.textContent = `${t.loadedFromSheet}: ${allProducts.length} ${t.itemsLabel}`;
+          statusEl.textContent = `${t.loadedFromSheet} (${allProducts.length} ${t.itemsLabel})`;
         }
-      } catch (err) {
-        statusEl.textContent = `${t.loadError} (${err && err.name ? err.name : "Error"})`;
+      } catch (_) {
+        statusEl.textContent = t.loadError;
       } finally {
         clearTimeout(timer);
       }
     }
 
     function applyLang(code) {
-      currentLang = code;
-      const t = I18N[code] || I18N.ar;
-      document.documentElement.lang = code;
+      currentLang = I18N[code] ? code : "ar";
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
       document.documentElement.dir = t.dir;
-      langSelect.value = code;
+      langSelect.value = currentLang;
 
-      const mapId = {
-        title:"storeTitle", tagline:"storeTagline", address:"storeAddress",
-        catHeading:"catHeading", searchHeading:"searchHeading",
-        expandAll:"expandAllBtn", collapseAll:"collapseAllBtn", clearBtn:"clearSearchBtn",
-        hoursLabel:"hoursLabel", hoursText:"hoursText", priceLabel:"priceLabel", priceText:"priceText",
-        wa:"waLink", map:"mapLink", fb:"fbLink", ig:"igLink", footer:"footerText"
+      const mapText = {
+        storeTitle: t.title, storeTagline: t.tagline, storeAddress: t.address,
+        catHeading: t.catHeading, searchHeading: t.searchHeading,
+        expandAllBtn: t.expandAllBtn, collapseAllBtn: t.collapseAllBtn, clearBtn: t.clearBtn,
+        hoursLabel: t.hoursLabel, hoursText: t.hoursText, priceLabel: t.priceLabel, priceText: t.priceText,
+        waLink: t.waLink, mapLink: t.mapLink, fbLink: t.fbLink, igLink: t.igLink, footerText: t.footerText
       };
-      for (const [k, id] of Object.entries(mapId)) {
+      for (const [id, val] of Object.entries(mapText)) {
         const el = document.getElementById(id);
-        if (el) el.textContent = t[k];
+        if (el) el.textContent = val;
       }
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.title = t.title;
 
       renderFilterOptions();
       if (allProducts.length) renderAccordion();
-      try { localStorage.setItem("alBarakaLang", code); } catch (_) {}
+      try { localStorage.setItem("alBarakaLang", currentLang); } catch (_) {}
     }
 
     let saved = "ar";
     try { saved = localStorage.getItem("alBarakaLang") || "ar"; } catch (_) {}
 
-    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
+    langSelect.addEventListener("change", e => applyLang(e.target.value));
     document.getElementById("searchInput").addEventListener("input", () => renderAccordion());
     document.getElementById("catFilter").addEventListener("change", () => {
       const cat = normText(document.getElementById("catFilter").value);
@@ -429,7 +618,7 @@
 
     applyLang(saved);
     loadProducts();
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
   </script>
 </body>
 </html>
